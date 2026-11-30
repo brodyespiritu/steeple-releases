@@ -7,7 +7,7 @@ const ICONS = {
   photo:'<rect x="2.5" y="4" width="19" height="16" rx="4"/><path d="m3 16.8 5-5 4.2 4.2 2.6-2.6 4.6 4.6M16.2 8.6h.01"/>',
   cut:'<rect x="2.5" y="5" width="19" height="15.5" rx="4"/><path d="M2.5 10.2h19M8.6 5l2.4 5.2M14.4 5l2.4 5.2"/>',
   sound:'<path d="M5 10v4M9.3 6v12M13.7 8.5v7M18 10.5v3"/>',
-  docs:'<path d="M8 2.5h5.6l5.4 5.4V17.5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-11a4 4 0 0 1 4-4z"/><path d="M13.6 2.5v3.4a2 2 0 0 0 2 2H19M8.5 12.5h7M8.5 16.5h4.5"/>',
+  paper:'<path d="M8 2.5h5.6l5.4 5.4V17.5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-11a4 4 0 0 1 4-4z"/><path d="M13.6 2.5v3.4a2 2 0 0 0 2 2H19M8.5 12.5h7M8.5 16.5h4.5"/>',
   sheets:'<rect x="3" y="3.5" width="18" height="17" rx="4"/><path d="M3 10h18M3 14.5h18M10 3.5v17"/>',
   lights:'<path d="M12 2.5a6.5 6.5 0 0 0-3.9 11.7c.6.5 1 1.2 1 2v.8h5.8v-.8c0-.8.4-1.5 1-2A6.5 6.5 0 0 0 12 2.5z"/><path d="M10 20.8h4"/>',
   checkin:'<rect x="3.5" y="3" width="17" height="18" rx="4"/><circle cx="12" cy="10" r="2.7"/><path d="M7.8 17a4.2 4.2 0 0 1 8.4 0"/>',
@@ -49,27 +49,27 @@ const UI = {
   gear: sv('<circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.7M8 12.5v1.7M1.8 8h1.7M12.5 8h1.7M3.6 3.6l1.2 1.2M11.2 11.2l1.2 1.2M3.6 12.4l1.2-1.2M11.2 4.8l1.2-1.2"/>')
 };
 
+// What each app is. Its state is real: installed copies come from the launcher (src/apps.js, 1.0.6+),
+// and the latest version, size, release date and platforms from the published app list (apps.json).
+// Apps that aren't in the list yet show as "In development".
 const APPS = [
-  {desc:"Lyrics, scripture and announcements on every screen, plus a stage display for the band.",id:'present',name:'Pillar Present',cat:'Worship slides',imp:'Imports ProPresenter libraries',size:412,rel:'2026-11-18',ver:'4.1.2',latest:'4.2.0'},
-  {desc:"Switch cameras, add lower thirds and stream to YouTube and Facebook at once.",id:'live',name:'Pillar Live',cat:'Streaming',imp:'Opens vMix presets',size:688,rel:'2026-11-04',ver:null,latest:'2.6.0',task:{kind:'install',p:37,rate:.7,paused:false}},
-  {desc:"Build the order of service and schedule volunteers for every Sunday.",id:'plan',name:'Pillar Plan',cat:'Service planning',imp:'Imports from Planning Center',size:164,rel:'2026-11-11',ver:'1.8.0',latest:'1.8.0'},
-  {desc:"Sermon series art, slides and social posts from church-ready templates.",id:'design',name:'Pillar Design',cat:'Graphics',imp:'Imports Canva designs as PDF',size:296,rel:'2026-10-28',ver:null,latest:'3.0.4'},
-  {desc:"Organize, edit and share event photos with presets made for sanctuary light.",id:'photo',name:'Pillar Photo',cat:'Photo editing',imp:'Reads Lightroom catalogs',size:534,rel:'2026-11-20',ver:'1.9.1',latest:'2.0.0'},
-  {desc:"Turn sermons into short clips for social media, with captions added for you.",id:'cut',name:'Pillar Cut',cat:'Video editing',imp:'Opens Premiere Pro XML',size:745,rel:'2026-11-02',ver:null,latest:'0.9.2'},
-  {desc:"Record, clean up and publish your sermon as a podcast episode.",id:'sound',name:'Pillar Sound',cat:'Audio & podcasts',imp:'Opens Audition sessions',size:221,rel:'2026-10-21',ver:null,latest:'1.2.0'},
-  {desc:"Write bulletins, sermon notes and letters with print-ready layouts.",id:'docs',name:'Pillar Paper',cat:'Documents',imp:'Opens and saves Word files',size:188,rel:'2026-10-14',ver:'5.3.0',latest:'5.3.0'},
-  {desc:"Track budgets, attendance and giving with ministry templates built in.",id:'sheets',name:'Pillar Sheets',cat:'Spreadsheets',imp:'Opens and saves Excel files',size:204,rel:'2026-10-14',ver:'5.3.0',latest:'5.3.0'}
-];
+  {desc:"Lyrics, scripture and announcements on every screen, plus a stage display for the band.",id:'present',name:'Pillar Present',cat:'Worship slides',imp:'Imports ProPresenter libraries'},
+  {desc:"Switch cameras, add lower thirds and stream to YouTube and Facebook at once.",id:'live',name:'Pillar Live',cat:'Streaming',imp:'Opens vMix presets'},
+  {desc:"Build the order of service and schedule volunteers for every Sunday.",id:'plan',name:'Pillar Plan',cat:'Service planning',imp:'Imports from Planning Center'},
+  {desc:"Sermon series art, slides and social posts from church-ready templates.",id:'design',name:'Pillar Design',cat:'Graphics',imp:'Imports Canva designs as PDF'},
+  {desc:"Organize, edit and share event photos with presets made for sanctuary light.",id:'photo',name:'Pillar Photo',cat:'Photo editing',imp:'Reads Lightroom catalogs'},
+  {desc:"Turn sermons into short clips for social media, with captions added for you.",id:'cut',name:'Pillar Cut',cat:'Video editing',imp:'Opens Premiere Pro XML'},
+  {desc:"Record, clean up and publish your sermon as a podcast episode.",id:'sound',name:'Pillar Sound',cat:'Audio & podcasts',imp:'Opens Audition sessions'},
+  {desc:"Write bulletins, sermon notes and letters with print-ready layouts.",id:'paper',name:'Pillar Paper',cat:'Documents',imp:'Opens and saves Word files'},
+  {desc:"Track budgets, attendance and giving with ministry templates built in.",id:'sheets',name:'Pillar Sheets',cat:'Spreadsheets',imp:'Opens and saves Excel files'}
+].map(a => ({...a, ver:null, latest:null, size:null, rel:null, platforms:'', avail:false, task:null}));
 const COMING = [
   {desc:"Lighting cues that follow the service automatically.",id:'lights',name:'Pillar Lights',cat:'Lighting',when:'Spring'},
   {desc:"Secure kids check-in with printed name tags.",id:'checkin',name:'Pillar Check-In',cat:'Kids check-in',when:'Summer'},
   {desc:"A church website with your sermon archive built in.",id:'sites',name:'Pillar Sites',cat:'Websites',when:'Fall'}
 ];
-const NOTES = {
-  present:{v:'4.2.0',items:['Countdown timers on the stage display','Faster song search by CCLI number','Bible versions work offline']},
-  photo:{v:'2.0.0',items:['Face groups for event photos','Sanctuary lighting presets','Send edits straight to Design']}
-};
-const TEMPLATES = [['Worship slides','present'],['Sermon series art','design'],['Livestream lower third','live'],['Order of service','plan'],['Bulletin','docs'],['Ministry budget','sheets'],['Sanctuary presets','photo'],['Sermon clip','cut']];
+const NOTES = {};   // release notes per app, from the app list
+const TEMPLATES = [['Worship slides','present'],['Sermon series art','design'],['Livestream lower third','live'],['Order of service','plan'],['Bulletin','paper'],['Ministry budget','sheets'],['Sanctuary presets','photo'],['Sermon clip','cut']];
 const RUN = [['8:45 AM','Pre-service loop','present'],['9:00 AM','Livestream','live'],['9:02 AM','Advent candle','present'],['9:05 AM','Worship: O Come, O Come, Emmanuel','present'],['9:25 AM','Scripture: Isaiah 40:1–11','present'],['9:30 AM','Sermon: Waiting in Hope','present'],['10:05 AM','Serving teams','plan']];
 const H1 = {launcher:'Apps',templates:'Templates',services:'This Sunday'};
 // Details view content: a longer description and three church-specific features per app.
@@ -88,12 +88,11 @@ const INFO = {
     features:[["Clips from the sermon","Mark highlights while you watch and get vertical clips ready to post."],["Captions that get scripture right","Captions styled to your brand, with book names and references spelled correctly."],["Every service in one place","Each Sunday's recording is filed by date and sermon series."]]},
   sound:{about:"Record or import the sermon, clean up the room sound, and publish it as a podcast episode with show notes. Audition sessions open as they are.",
     features:[["One-click cleanup","Reduce sanctuary echo, air-conditioning hum and coughs without an audio engineer."],["Publish to podcast apps","Episodes go to Apple Podcasts and Spotify with artwork from your sermon series."],["Trim to the sermon","Cut the music and announcements from the full service recording in a few clicks."]]},
-  docs:{about:"Write the weekly bulletin, sermon notes and letters to your congregation with layouts that print cleanly on any office printer. Word files open and save as they are, so staff keep sharing documents the way they do now.",
+  paper:{about:"Write the weekly bulletin, sermon notes and letters to your congregation with layouts that print cleanly on any office printer. Word files open and save as they are, so staff keep sharing documents the way they do now.",
     features:[["Bulletin layouts","Fold-ready weekly bulletins with the order of service pulled from Pillar Plan."],["Sermon notes with blanks","Note sheets with fill-in blanks for the congregation to follow along."],["Works with Word","Open and save .docx files, so nothing changes for volunteers."]]},
   sheets:{about:"Track ministry budgets, weekly attendance and giving with templates made for churches. Excel files open and save as they are, so your treasurer's spreadsheets keep working.",
     features:[["Ministry budgets","Budget against actual for each ministry, ready for the finance meeting."],["Attendance by service","Log each service's attendance and see the trend across the year."],["Works with Excel","Open and save the .xlsx files your treasurer already uses."]]}
 };
-const PLATFORMS = 'macOS, Windows';
 // Real screenshots per app (files in src/renderer/shots). Apps without real screenshots get no gallery.
 const SHOTS = {
   present:[
@@ -101,7 +100,7 @@ const SHOTS = {
     {src:'shots/present-2.jpg', cap:'Scripture lookup, with Isaiah 40 on screen'},
     {src:'shots/present-3.jpg', cap:'The song editor, with sections tagged as you type'}
   ],
-  docs:[
+  paper:[
     {src:'shots/paper-1.jpg', cap:'A Sunday bulletin from the built-in church templates'},
     {src:'shots/paper-2.jpg', cap:'Sermon notes with scripture, the big idea and an outline'},
     {src:'shots/paper-3.jpg', cap:'Church templates: bulletins, sermon notes, letters and minutes'}
@@ -138,12 +137,12 @@ const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','
 const fmt = d => { const [y,m,dd] = d.split('-').map(Number); return `${MON[m-1]} ${dd}, ${y}`; };
 const app = id => APPS.find(a => a.id === id);
 const hasUpdate = a => !!a.ver && a.ver !== a.latest;
-const appIcon = (a, size) => a.task ? ico(a.id, size, a.task.p) : a.ver ? ico(a.id, size, null) : icoO(a.id, size, false);
+const appIcon = (a, size) => a.task ? ico(a.id, size, a.task.p) : a.ver ? ico(a.id, size, null) : icoO(a.id, size, !a.avail);
 
 const PRODUCT = 'Pillar';
 // Two-tone app name: product name in ink, app word in a deepened shade of its icon color.
 const nameHtml = x => `<span class="nm-p">${PRODUCT}</span> <span class="nm-a" style="--nc:var(--a-${x.id})">${esc(x.name.slice(PRODUCT.length + 1))}</span>`;
-const cardIcon = (a, size) => a.ver ? ico(a.id, size, null) : icoO(a.id, size, false);
+const cardIcon = (a, size) => a.ver ? ico(a.id, size, null) : icoO(a.id, size, !a.avail);
 const DL = '<svg class="ui" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>';
 const SPACER = '<span class="more-sp" aria-hidden="true"></span>';
 
@@ -164,18 +163,20 @@ function progressBtn(a){
     <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="pg-track" cx="22" cy="22" r="19.5"/><circle class="pg-fill" data-ring="${a.id}" cx="22" cy="22" r="19.5" pathLength="100" stroke-dasharray="${t.p} 100" transform="rotate(-90 22 22)"/>${glyph}</svg>
   </button>`;
 }
+const soon = a => !a.avail && !a.ver;   // not published yet
 function actions(a){
+  if (soon(a)) return `${notifyBtn(a)}${SPACER}`;
   if (a.task) return `${progressBtn(a)}${moreBtn(a)}`;
   if (hasUpdate(a)) return `<button class="btn btn-update" data-act="update" data-id="${a.id}" data-k="p-${a.id}" aria-label="Update ${a.name} to ${a.latest}">Update</button>${moreBtn(a)}`;
   if (a.ver) return `<button class="btn btn-open" data-act="open" data-id="${a.id}" data-k="p-${a.id}" aria-label="Open ${a.name}">Open</button>${moreBtn(a)}`;
-  return `<button class="btn btn-install" data-act="install" data-id="${a.id}" data-k="p-${a.id}" aria-label="Install ${a.name}, ${a.size} MB">Install</button>${SPACER}`;
+  return `<button class="btn btn-install" data-act="install" data-id="${a.id}" data-k="p-${a.id}" aria-label="Install ${a.name}${a.size ? `, ${a.size} MB` : ''}">Install</button>${SPACER}`;
 }
 function meta(a){
   let st = '';
-  if (a.task) st = `<span class="st st-busy" data-ptext="${a.id}">${ptext(a)}</span>`;
+  if (soon(a)) st = '<span class="st">In development</span>';
+  else if (a.task) st = `<span class="st st-busy" data-ptext="${a.id}">${ptext(a)}</span>`;
   else if (hasUpdate(a)) st = `<span class="st st-new">Version ${a.latest} available</span>`;
-  else if (a.running) st = '<span class="st st-run">Open now</span>';
-  else if (!a.ver) st = `<span class="st">${a.size} MB</span>`;
+  else if (!a.ver && a.size) st = `<span class="st">${a.size} MB</span>`;
   return esc(a.cat) + st;
 }
 function card(a){
@@ -220,14 +221,15 @@ function renderCatalog(){
   const apps = APPS.filter(hit);
   const updates = apps.filter(inUpdates);
   const installed = apps.filter(a => a.ver && !inUpdates(a));
-  const more = apps.filter(a => !a.ver);
+  const more = apps.filter(a => !a.ver && a.avail);
+  const later = apps.filter(soon);
   const coming = COMING.filter(hit);
   const ready = APPS.filter(a => hasUpdate(a) && !a.task).length;
   const updAll = `<button class="btn-accent" data-act="updateall" data-k="updall"${ready ? '' : ' disabled'}>${DL}${ready ? 'Update all' : 'Updating…'}</button>`;
   const html = group('upd', 'Updates', updates.map(card), updAll)
     + group('inst', 'Installed', installed.map(card))
     + group('more', 'Get more', more.map(card))
-    + group('soon', 'Coming in 2027', coming.map(comingCard));
+    + group('soon', 'Coming soon', [...later.map(card), ...coming.map(comingCard)]);
   $('#catalog').innerHTML = html || `<div class="empty"><p>No apps match “${esc(S.q.trim())}”.</p><button class="btn btn-open btn-sm" data-act="clear-search" data-k="clear">Clear search</button></div>`;
 }
 function renderTemplates(){
@@ -236,7 +238,8 @@ function renderTemplates(){
     let act;
     if (t && t.kind === 'install') act = `<div class="tpl-wait"><span>Installing ${a.name}</span><span class="mono" data-pct="${id}">${Math.floor(t.p)}%</span></div>`;
     else if (a.ver) act = `<button class="btn btn-open" data-act="tpl" data-id="${id}" data-v="${i}" data-k="tp-${i}" aria-label="Use ${name} template">Use template</button>`;
-    else act = `<button class="btn btn-install" data-act="install" data-id="${id}" data-k="tp-${i}">Install ${a.name}</button>`;
+    else if (a.avail) act = `<button class="btn btn-install" data-act="install" data-id="${id}" data-k="tp-${i}">Install ${a.name}</button>`;
+    else act = '<span class="chip chip-none">Coming soon</span>';
     return `<article class="card tpl${!a.ver && !t ? ' is-ghost' : ''}">${appIcon(a, 72)}<h3 class="c-name">${name}</h3><p class="c-cat">Opens in ${a.name}</p><div class="c-foot">${act}</div></article>`;
   }).join('');
 }
@@ -245,7 +248,8 @@ function renderServices(){
     const a = app(id), t = a.task;
     let st, act = '';
     if (a.ver) st = `<span class="chip chip-installed">Ready</span>`;
-    else if (t) st = `<span class="chip chip-${t.paused ? 'paused' : 'downloading'}">${t.paused ? 'Paused' : 'Installing'} <span class="mono" data-pct="${id}">${Math.floor(t.p)}%</span></span>`;
+    else if (t) st = `<span class="chip chip-downloading">Installing <span class="mono" data-pct="${id}">${Math.floor(t.p)}%</span></span>`;
+    else if (!a.avail) st = '<span class="chip chip-none">Not available yet</span>';
     else { st = `<span class="chip chip-none">Not installed</span>`; act = `<button class="btn btn-install btn-sm" data-act="install" data-id="${id}" data-k="ro-${i}">Install ${a.name}</button>`; }
     return `<tr><td class="col-time">${time}</td><td class="col-cue">${esc(cue)}</td><td class="col-app"><div class="t-app">${appIcon(a, 28)}<span class="t-name">${nameHtml(a)}</span></div></td><td class="col-status">${st}</td><td class="col-act"><div class="t-acts">${act}</div></td></tr>`;
   }).join('');
@@ -256,6 +260,7 @@ const detailOrder = () => [...APPS.filter(inUpdates), ...APPS.filter(a => a.ver 
 function neighbor(id, step){ const xs = detailOrder(), i = xs.findIndex(x => x.id === id); return xs[(i + step + xs.length) % xs.length]; }
 function detailAction(a){
   const k = `dp-${a.id}`;
+  if (soon(a)) return notifyBtn(a);
   if (a.task) {
     const what = a.task.kind === 'install' ? 'install' : 'update';
     if (a.task.real) return `<span class="btn btn-prog" role="img" data-k="${k}" aria-label="${a.task.kind === 'install' ? 'Installing' : 'Updating'} ${a.name}"><span class="bp-fill" data-bar="${a.id}" style="width:${a.task.p}%"></span><span class="bp-t" data-ptext="${a.id}">${ptext(a)}</span></span>`;
@@ -263,14 +268,14 @@ function detailAction(a){
   }
   if (hasUpdate(a)) return `<button class="btn btn-update" data-act="update" data-id="${a.id}" data-k="${k}">Update to ${a.latest}</button>`;
   if (a.ver) return `<button class="btn btn-open" data-act="open" data-id="${a.id}" data-k="${k}">Open</button>`;
-  return `<button class="btn btn-install" data-act="install" data-id="${a.id}" data-k="${k}">Install · ${a.size} MB</button>`;
+  return `<button class="btn btn-install" data-act="install" data-id="${a.id}" data-k="${k}">Install${a.size ? ` · ${a.size} MB` : ''}</button>`;
 }
 function detailMeta(a){
   // Progress lives on the action button, so this line only says what's installed.
   let st;
-  if (a.running) st = '<span class="st st-run">Open now</span>';
-  else if (a.ver) st = `<span class="st">Version ${a.ver} installed</span>`;
-  else st = '<span class="st">Not installed</span>';
+  if (a.ver) st = `<span class="st">Version ${a.ver} installed</span>`;
+  else if (a.avail) st = '<span class="st">Not installed</span>';
+  else st = '<span class="st">In development</span>';
   return esc(a.cat) + st;
 }
 function renderDetail(){
@@ -304,13 +309,13 @@ function renderDetail(){
       </div>
       <section aria-labelledby="dt-rel">
         <h3 class="dt-h" id="dt-rel">Latest release</h3>
-        <dl class="stats">
+        ${a.latest ? `<dl class="stats">
           <div class="stat"><dt>Version</dt><dd>${a.latest}</dd></div>
-          <div class="stat"><dt>Released</dt><dd>${fmt(a.rel)}</dd></div>
-          <div class="stat"><dt>Download size</dt><dd>${a.size} MB</dd></div>
-          <div class="stat"><dt>Platforms</dt><dd>${PLATFORMS}</dd></div>
-        </dl>
-        ${notes && notes.v === a.latest ? `<ul class="rnotes">${notes.items.map(n => `<li>${UI.check}<span>${esc(n)}</span></li>`).join('')}</ul>` : '<p class="rn-none">No notes for this release.</p>'}
+          <div class="stat"><dt>Released</dt><dd>${a.rel ? fmt(a.rel) : '—'}</dd></div>
+          <div class="stat"><dt>Download size</dt><dd>${a.size ? `${a.size} MB` : '—'}</dd></div>
+          <div class="stat"><dt>Platforms</dt><dd>${a.platforms || 'Mac'}</dd></div>
+        </dl>` : ''}
+        ${!a.latest ? '<p class="rn-none">Not released yet.</p>' : notes && notes.v === a.latest ? `<ul class="rnotes">${notes.items.map(n => `<li>${UI.check}<span>${esc(n)}</span></li>`).join('')}</ul>` : '<p class="rn-none">No notes for this release.</p>'}
       </section>
     </div>
   </div>`;
@@ -427,9 +432,7 @@ function moreMenu(a, inDetail){
     return `<button role="menuitem" data-act="pause" data-id="${a.id}">${a.task.paused ? UI.play + 'Resume' : UI.pause + 'Pause'}</button><hr><button role="menuitem" class="danger" data-act="cancel" data-id="${a.id}">${UI.x}Cancel ${what}</button>`;
   }
   const ok = !!a.ver && !a.task;
-  const first = a.running
-    ? `<button role="menuitem" data-act="quit" data-id="${a.id}">${UI.power}Quit ${a.name}</button>`
-    : `<button role="menuitem" data-act="open" data-id="${a.id}"${ok ? '' : ' disabled'}>${UI.open}Open</button>`;
+  const first = `<button role="menuitem" data-act="open" data-id="${a.id}"${ok ? '' : ' disabled'}>${UI.open}Open</button>`;
   const whatsNew = inDetail ? '' : `<button role="menuitem" data-act="notes" data-id="${a.id}"${NOTES[a.id] ? '' : ' disabled'}>${UI.notes}What's new</button>`;
   return `${first}${whatsNew}<hr><button role="menuitem" class="danger" data-act="remove" data-id="${a.id}"${ok ? '' : ' disabled'}>${UI.trash}Remove</button>`;
 }
@@ -483,21 +486,6 @@ function closeDlg(){
 }
 
 /* App actions */
-function startTask(a, kind){
-  if (a.task) return;
-  a.task = {kind, p:0, rate: kind === 'install' ? 1.3 : 2.5, paused:false};
-}
-function finish(a){
-  const kind = a.task.kind;
-  a.ver = a.latest; a.task = null;
-  toast(kind === 'install' ? `${a.name} ${a.ver} installed` : `${a.name} updated to ${a.ver}`);
-}
-function openApp(a){
-  if (!a.ver || a.task) return;
-  if (a.running) { toast(`${a.name} is already open`); return; }
-  a.running = true;
-  toast(`Opening ${a.name} ${a.ver}`);
-}
 
 /* Launcher self-update pill: shows the state the main process's updater pushes (src/main.js) */
 function paintPill(){
@@ -530,8 +518,9 @@ function applyReal(st){
   let changed = false;
   for (const [id, r] of Object.entries(st || {})) {
     const a = app(id);
-    if (!a || !r.available) continue;
-    if (!a.real) { a.real = true; a.running = false; changed = true; }
+    if (!a) continue;
+    if (!r.available) { if (a.avail) { a.avail = false; changed = true; } continue; }
+    if (!a.real) { a.real = true; changed = true; }
     const before = [a.ver, a.latest, a.size, a.rel, a.task && a.task.kind].join('|');
     a.ver = r.installed;
     a.latest = r.version;
@@ -560,6 +549,26 @@ async function realAct(a, act){
   }
 }
 
+/* Published app list: latest version, size, release date, platforms and release notes per app */
+const PLATFORM = {arm64:'Mac with Apple silicon', x64:'Intel Mac'};
+async function loadList(){
+  try {
+    const list = await (await fetch('apps.json', {cache:'no-store'})).json();
+    for (const [id, m] of Object.entries(list.apps || {})) {
+      const a = app(id);
+      if (!a) continue;
+      const builds = Object.keys(m.builds || {});
+      a.avail = builds.length > 0;
+      a.latest = m.version;
+      a.rel = m.released || null;
+      const b = (m.builds || {})[builds[0]];
+      if (b && b.size) a.size = Math.max(1, Math.round(b.size / 1e6));
+      a.platforms = builds.map(k => PLATFORM[k] || k).join(' and ');
+      if (m.notes && m.notes.length) NOTES[id] = {v: m.version, items: m.notes};
+    }
+  } catch { /* no list (the bundled copy opened from disk): the launcher's own state still arrives */ }
+}
+
 /* Clicks */
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
@@ -571,7 +580,11 @@ document.addEventListener('click', e => {
   if (inPop && b.dataset.act !== 'notes') closePop(true);
   if (inDlg) closeDlg();
   const REAL_ACTS = {install:'install', update:'update', open:'open', remove:'remove', cancel:'cancel', tpl:'open'};
-  if (a && a.real && REAL_ACTS[b.dataset.act]) { realAct(a, REAL_ACTS[b.dataset.act]); return; }
+  if (a && REAL_ACTS[b.dataset.act]) {
+    if (a.real) realAct(a, REAL_ACTS[b.dataset.act]);
+    else if (a.avail) toast('Update Pillar Launcher to install apps', true);
+    return;
+  }
   switch (b.dataset.act) {
     case 'section':
       S.section = v;
@@ -584,21 +597,10 @@ document.addEventListener('click', e => {
     case 'clear-search': $('#q').value = ''; S.q = ''; render(); $('#q').focus(); break;
     case 'updateall': {
       const xs = APPS.filter(x => hasUpdate(x) && !x.task);
-      xs.forEach(x => x.real ? realAct(x, 'update') : startTask(x, 'update'));
+      xs.forEach(x => realAct(x, 'update'));
       if (xs.length) toast(`Updating ${xs.map(x => x.name).join(' and ')}`);
       render(); break;
     }
-    case 'install': startTask(a, 'install'); render(); break;
-    case 'update': startTask(a, 'update'); render(); break;
-    case 'open': openApp(a); render(); break;
-    case 'quit': a.running = false; toast(`${a.name} closed`); render(); break;
-    case 'pause': a.task.paused = !a.task.paused; render(); break;
-    case 'cancel': {
-      const kind = a.task.kind; a.task = null;
-      toast(kind === 'install' ? `${a.name} download canceled` : `${a.name} stays on ${a.ver}`);
-      render(); break;
-    }
-    case 'remove': a.ver = null; a.running = false; toast(`${a.name} removed · ${a.size} MB freed`); render(); break;
     case 'more': openPop(b, moreMenu(a, !!b.closest('#v-detail')), 'menu', `${a.name} options`); break;
     case 'detail': openDetail(id); break;
     case 'dclose': closeDetail(); break;
@@ -607,14 +609,10 @@ document.addEventListener('click', e => {
     case 'notes': openNotes(a); break;
     case 'dlg-close': break;
     case 'notify': {
-      const c = COMING.find(x => x.id === id);
+      const c = COMING.find(x => x.id === id) || app(id);
       if (S.notify.has(id)) { S.notify.delete(id); toast(`Notifications off for ${c.name}`); }
       else { S.notify.add(id); toast(`We'll let you know when ${c.name} is ready`); }
       render(); break;
-    }
-    case 'tpl': {
-      const name = TEMPLATES[+v][0];
-      a.running = true; toast(`${name} opened in ${a.name}`); break;
     }
     case 'account': openPop(b, accountMenu(), 'menu', 'Account'); break;
     case 'acct': toast('Account settings open in your browser'); break;
@@ -670,35 +668,28 @@ document.addEventListener('keydown', e => {
 window.addEventListener('resize', () => closePop(false));
 window.addEventListener('scroll', () => closePop(false), {passive:true});
 
-/* Progress loop: updates rings, bars and labels in place; re-renders only when a state changes */
-setInterval(() => {
-  let changed = false;
-  for (const a of APPS) {
-    const t = a.task;
-    if (!t || t.paused || t.real) continue;
-    t.p = Math.min(100, t.p + t.rate);
-    if (t.p >= 100) { finish(a); changed = true; } else paint(a);
-  }
-  if (changed) render();
-}, 100);
 
 /* Background: faint outline stickers of the suite's app icons, scattered behind everything */
 (function drawBackground(){
   // [app, center x, center y, size, rotation] in a 1440 × 900 frame that covers the window
   const S_ = [['present',300,150,130,-12],['photo',760,92,90,10],['design',1130,175,150,8],['checkin',1430,70,96,-6],
-    ['plan',70,390,140,9],['docs',560,470,100,-7],['live',1385,430,124,-10],['sheets',985,575,132,12],
+    ['plan',70,390,140,9],['paper',560,470,100,-7],['live',1385,430,124,-10],['sheets',985,575,132,12],
     ['sound',235,725,122,-9],['lights',715,815,112,-14],['cut',1265,790,150,7],['sites',40,868,104,12]];
   const g = S_.map(([id, x, y, size, r]) => `<g class="s" style="--c:var(--a-${id})" transform="translate(${x} ${y}) rotate(${r}) scale(${size / 48}) translate(-32 -30)"><path class="face" d="${SQ}"/><g class="g" transform="translate(14 12) scale(1.5)">${ICONS[id]}</g></g>`).join('');
   $('#bg').innerHTML = `<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">${g}</svg>`;
 })();
 
-render();
+// The first paint waits briefly for real state, so apps don't flash in the wrong section.
+Promise.race([
+  Promise.all([loadList(), realApps ? realApps.state().then(applyReal) : null]),
+  new Promise(r => setTimeout(r, 1500))
+]).then(() => render());
 paintPill();
 if (bridge) {
   bridge.onUpdateState(onUpdateState);
   bridge.updateState().then(onUpdateState);
   if (bridge.getChannel) bridge.getChannel().then(c => { channel = c; });
-  if (realApps) { realApps.onState(applyReal); realApps.state().then(applyReal); }
+  if (realApps) realApps.onState(applyReal);
   bridge.version().then(v => {
     launcherVersion = v;
     paintChannel();
