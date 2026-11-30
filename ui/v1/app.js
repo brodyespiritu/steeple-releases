@@ -44,6 +44,8 @@ const UI = {
   up: sv('<path d="M8 12.5v-9M4.5 7 8 3.5 11.5 7"/>'),
   down: sv('<path d="M8 3.5v9M4.5 9 8 12.5 11.5 9"/>'),
   updown: sv('<path d="M5.5 6 8 3.5 10.5 6M5.5 10 8 12.5 10.5 10"/>'),
+  left: sv('<path d="M10 3.5 5.5 8l4.5 4.5"/>'),
+  right: sv('<path d="M6 3.5 10.5 8 6 12.5"/>'),
   gear: sv('<circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.7M8 12.5v1.7M1.8 8h1.7M12.5 8h1.7M3.6 3.6l1.2 1.2M11.2 11.2l1.2 1.2M3.6 12.4l1.2-1.2M11.2 4.8l1.2-1.2"/>')
 };
 
@@ -70,8 +72,31 @@ const NOTES = {
 const TEMPLATES = [['Worship slides','present'],['Sermon series art','design'],['Livestream lower third','live'],['Order of service','plan'],['Bulletin','docs'],['Ministry budget','sheets'],['Sanctuary presets','photo'],['Sermon clip','cut']];
 const RUN = [['8:45 AM','Pre-service loop','present'],['9:00 AM','Livestream','live'],['9:02 AM','Advent candle','present'],['9:05 AM','Worship: O Come, O Come, Emmanuel','present'],['9:25 AM','Scripture: Isaiah 40:1–11','present'],['9:30 AM','Sermon: Waiting in Hope','present'],['10:05 AM','Serving teams','plan']];
 const H1 = {launcher:'Apps',templates:'Templates',services:'This Sunday'};
+// Details view content: a longer description and three church-specific features per app.
+const INFO = {
+  present:{about:"Build each Sunday's slides from your song library, scripture and announcements, then run them on the sanctuary screens, the livestream and the stage display at once. ProPresenter libraries import as they are, so your songs and backgrounds come with you.",
+    features:[["Stage display for the band","Current and next slide, chord charts, a clock and countdowns on a confidence monitor."],["Songs from CCLI SongSelect","Import lyrics by title or CCLI number, with song usage reported for your license."],["Scripture built in","Type a reference like Isaiah 40:1–11 and get slides in your church's Bible version, even offline."]]},
+  live:{about:"Switch between cameras, add lower thirds for speakers and songs, and send the service to every platform from one window. vMix presets open as they are, so your camera setup carries over.",
+    features:[["Built for volunteers","Big camera buttons and a clear preview that a first-time volunteer can run on Sunday."],["Lower thirds from your plan","Speaker names, song titles and scripture references come straight from Pillar Plan."],["Stream everywhere at once","Go live on YouTube, Facebook and your church website at the same time."]]},
+  plan:{about:"Lay out each service minute by minute, assign songs and readers, and schedule every team from one calendar. Planning Center data imports, so past services and team rosters come along.",
+    features:[["Service order with timings","Drag items into order and see when each one starts and how long the service runs."],["Volunteer scheduling","Send requests to each team, see who accepted and find a sub when someone can't make it."],["Cues for Present and Live","Songs, scripture and lower thirds flow into slides and the stream on their own."]]},
+  design:{about:"Make sermon series art, slide backgrounds, bulletin covers and social posts sized for every platform. Canva designs import as PDF, so nothing has to be rebuilt.",
+    features:[["Templates for the church year","Series art for Advent, Lent and Easter, plus announcements and event promos."],["One design, every size","Resize a series graphic for slides, Instagram, YouTube and the bulletin in one click."],["Your church's brand kit","Your logo, colors and fonts are ready in every new design."]]},
+  photo:{about:"Bring in photos from Sunday services, baptisms and events, fix tricky sanctuary lighting in one click, and share albums with your congregation. Lightroom catalogs open as they are, so your edits stay put.",
+    features:[["Sanctuary lighting presets","Correct warm stage lights and dim rooms so faces look natural."],["Albums for every event","Photos sort themselves by service and event, ready to share with families."],["Straight to Design","Send an edited photo to Pillar Design for the bulletin or a social post."]]},
+  cut:{about:"Turn the full service recording into short clips for Instagram, TikTok and YouTube Shorts, with captions added for you. Premiere Pro XML opens as it is, so existing projects carry over.",
+    features:[["Clips from the sermon","Mark highlights while you watch and get vertical clips ready to post."],["Captions that get scripture right","Captions styled to your brand, with book names and references spelled correctly."],["Every service in one place","Each Sunday's recording is filed by date and sermon series."]]},
+  sound:{about:"Record or import the sermon, clean up the room sound, and publish it as a podcast episode with show notes. Audition sessions open as they are.",
+    features:[["One-click cleanup","Reduce sanctuary echo, air-conditioning hum and coughs without an audio engineer."],["Publish to podcast apps","Episodes go to Apple Podcasts and Spotify with artwork from your sermon series."],["Trim to the sermon","Cut the music and announcements from the full service recording in a few clicks."]]},
+  docs:{about:"Write the weekly bulletin, sermon notes and letters to your congregation with layouts that print cleanly on any office printer. Word files open and save as they are, so staff keep sharing documents the way they do now.",
+    features:[["Bulletin layouts","Fold-ready weekly bulletins with the order of service pulled from Pillar Plan."],["Sermon notes with blanks","Note sheets with fill-in blanks for the congregation to follow along."],["Works with Word","Open and save .docx files, so nothing changes for volunteers."]]},
+  sheets:{about:"Track ministry budgets, weekly attendance and giving with templates made for churches. Excel files open and save as they are, so your treasurer's spreadsheets keep working.",
+    features:[["Ministry budgets","Budget against actual for each ministry, ready for the finance meeting."],["Attendance by service","Log each service's attendance and see the trend across the year."],["Works with Excel","Open and save the .xlsx files your treasurer already uses."]]}
+};
+const PLATFORMS = 'macOS, Windows';
 
-const S = {section:'launcher',q:'',notify:new Set()};
+
+const S = {section:'launcher',q:'',notify:new Set(),detail:null};   // detail: id of the app whose details are open
 const bridge = window.steeple;      // set by src/preload.js; absent when the page is opened outside the app
 let lu = {status:'idle', version:null, percent:0};
 let launcherVersion = '';
@@ -126,7 +151,7 @@ function card(a){
   return `<article class="card rc${a.ver ? '' : ' is-ghost'}" aria-labelledby="cn-${a.id}">
     ${cardIcon(a, 88)}
     <div class="rc-txt">
-      <h3 class="c-name" id="cn-${a.id}">${nameHtml(a)}</h3>
+      <h3 class="c-name" id="cn-${a.id}"><button class="c-link" data-act="detail" data-id="${a.id}" data-k="c-${a.id}">${nameHtml(a)}</button></h3>
       <p class="c-meta">${meta(a)}</p>
       <p class="c-desc">${esc(a.desc)}</p>
     </div>
@@ -194,9 +219,95 @@ function renderServices(){
     return `<tr><td class="col-time">${time}</td><td class="col-cue">${esc(cue)}</td><td class="col-app"><div class="t-app">${appIcon(a, 28)}<span class="t-name">${nameHtml(a)}</span></div></td><td class="col-status">${st}</td><td class="col-act"><div class="t-acts">${act}</div></td></tr>`;
   }).join('');
 }
+/* App details */
+// Same order as the catalog sections, so previous and next follow what's on screen.
+const detailOrder = () => [...APPS.filter(inUpdates), ...APPS.filter(a => a.ver && !inUpdates(a)), ...APPS.filter(a => !a.ver)];
+function neighbor(id, step){ const xs = detailOrder(), i = xs.findIndex(x => x.id === id); return xs[(i + step + xs.length) % xs.length]; }
+function detailAction(a){
+  const k = `dp-${a.id}`;
+  if (a.task) {
+    const what = a.task.kind === 'install' ? 'install' : 'update';
+    return `<button class="btn btn-prog${a.task.paused ? ' is-paused' : ''}" data-act="pause" data-id="${a.id}" data-k="${k}" aria-label="${a.task.paused ? 'Resume' : 'Pause'} ${a.name} ${what}"><span class="bp-fill" data-bar="${a.id}" style="width:${a.task.p}%"></span>${a.task.paused ? UI.play : UI.pause}<span class="bp-t" data-ptext="${a.id}">${ptext(a)}</span></button>`;
+  }
+  if (hasUpdate(a)) return `<button class="btn btn-update" data-act="update" data-id="${a.id}" data-k="${k}">Update to ${a.latest}</button>`;
+  if (a.ver) return `<button class="btn btn-open" data-act="open" data-id="${a.id}" data-k="${k}">Open</button>`;
+  return `<button class="btn btn-install" data-act="install" data-id="${a.id}" data-k="${k}">Install · ${a.size} MB</button>`;
+}
+function detailMeta(a){
+  // Progress lives on the action button, so this line only says what's installed.
+  let st;
+  if (a.running) st = '<span class="st st-run">Open now</span>';
+  else if (a.ver) st = `<span class="st">Version ${a.ver} installed</span>`;
+  else st = '<span class="st">Not installed</span>';
+  return esc(a.cat) + st;
+}
+function renderDetail(){
+  const a = app(S.detail), info = INFO[a.id], notes = NOTES[a.id];
+  const prev = neighbor(a.id, -1), next = neighbor(a.id, 1);
+  const more = a.ver || a.task ? `<button class="btn-more" data-act="more" data-id="${a.id}" data-k="dm-${a.id}" aria-label="More for ${a.name}" aria-haspopup="menu" aria-expanded="false">${UI.dots}</button>` : '';
+  $('#v-detail').innerHTML = `<div class="dt" style="--c:var(--a-${a.id})">
+    <div class="dt-top">
+      <p class="eyebrow">App details</p>
+      <div class="dt-nav">
+        <button class="btn-more" data-act="detail" data-id="${prev.id}" data-k="d-prev" aria-label="Previous app: ${prev.name}">${UI.left}</button>
+        <button class="btn-more" data-act="detail" data-id="${next.id}" data-k="d-next" aria-label="Next app: ${next.name}">${UI.right}</button>
+        <button class="btn-more" data-act="dclose" data-k="d-close" aria-label="Close app details">${UI.x}</button>
+      </div>
+    </div>
+    <div class="dt-hd">
+      ${appIcon(a, 104)}
+      <div class="dt-id">
+        <h2 class="dt-name" id="dt-name">${nameHtml(a)}</h2>
+        <p class="dt-tag">${esc(a.desc)}</p>
+        <p class="c-meta">${detailMeta(a)}</p>
+      </div>
+      <div class="dt-act">${detailAction(a)}${more}</div>
+    </div>
+    <div class="dt-body">
+      <div>
+        <p class="dt-about">${esc(info.about)}</p>
+        <h3 class="dt-h">Features</h3>
+        <ol class="feats">${info.features.map(([t, d], i) => `<li class="feat"><span class="feat-n mono">0${i + 1}</span><div><h4>${esc(t)}</h4><p>${esc(d)}</p></div></li>`).join('')}</ol>
+      </div>
+      <section aria-labelledby="dt-rel">
+        <h3 class="dt-h" id="dt-rel">Latest release</h3>
+        <dl class="stats">
+          <div class="stat"><dt>Version</dt><dd>${a.latest}</dd></div>
+          <div class="stat"><dt>Released</dt><dd>${fmt(a.rel)}</dd></div>
+          <div class="stat"><dt>Download size</dt><dd>${a.size} MB</dd></div>
+          <div class="stat"><dt>Platforms</dt><dd>${PLATFORMS}</dd></div>
+        </dl>
+        ${notes && notes.v === a.latest ? `<ul class="rnotes">${notes.items.map(n => `<li>${UI.check}<span>${esc(n)}</span></li>`).join('')}</ul>` : '<p class="rn-none">No notes for this release.</p>'}
+      </section>
+    </div>
+  </div>`;
+}
+let detailReturnY = 0;
+function openDetail(id){
+  if (!S.detail) detailReturnY = window.scrollY;
+  const switching = !!S.detail;
+  S.detail = id;
+  render();
+  if (!switching) { window.scrollTo(0, 0); $('[data-k="d-close"]').focus({preventScroll:true}); }
+}
+function closeDetail(){
+  const id = S.detail;
+  if (!id) return;
+  S.detail = null;
+  render();
+  window.scrollTo(0, detailReturnY);
+  const el = $(`[data-k="c-${id}"]`);
+  if (el) el.focus({preventScroll:true});
+}
+
 function render(){
   const k = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : null;
-  if (S.section === 'launcher') renderCatalog();
+  const inDetail = S.section === 'launcher' && !!S.detail;
+  $('#v-detail').hidden = !inDetail;
+  $('#v-launcher').hidden = S.section !== 'launcher' || inDetail;
+  $('.head').hidden = inDetail;
+  if (inDetail) renderDetail();
+  else if (S.section === 'launcher') renderCatalog();
   else if (S.section === 'templates') renderTemplates();
   else renderServices();
   if (k) { const el = document.querySelector(`[data-k="${k}"]`); if (el && el !== document.activeElement) el.focus({preventScroll:true}); }
@@ -249,7 +360,7 @@ function closePop(refocus){
   if (popTrigger) { popTrigger.setAttribute('aria-expanded', 'false'); if (refocus && document.contains(popTrigger)) popTrigger.focus({preventScroll:true}); }
   popTrigger = null;
 }
-function moreMenu(a){
+function moreMenu(a, inDetail){
   if (a.task) {
     const what = a.task.kind === 'install' ? 'install' : 'update';
     return `<button role="menuitem" data-act="pause" data-id="${a.id}">${a.task.paused ? UI.play + 'Resume' : UI.pause + 'Pause'}</button><hr><button role="menuitem" class="danger" data-act="cancel" data-id="${a.id}">${UI.x}Cancel ${what}</button>`;
@@ -258,7 +369,8 @@ function moreMenu(a){
   const first = a.running
     ? `<button role="menuitem" data-act="quit" data-id="${a.id}">${UI.power}Quit ${a.name}</button>`
     : `<button role="menuitem" data-act="open" data-id="${a.id}"${ok ? '' : ' disabled'}>${UI.open}Open</button>`;
-  return `${first}<button role="menuitem" data-act="notes" data-id="${a.id}"${NOTES[a.id] ? '' : ' disabled'}>${UI.notes}What's new</button><hr><button role="menuitem" class="danger" data-act="remove" data-id="${a.id}"${ok ? '' : ' disabled'}>${UI.trash}Remove</button>`;
+  const whatsNew = inDetail ? '' : `<button role="menuitem" data-act="notes" data-id="${a.id}"${NOTES[a.id] ? '' : ' disabled'}>${UI.notes}What's new</button>`;
+  return `${first}${whatsNew}<hr><button role="menuitem" class="danger" data-act="remove" data-id="${a.id}"${ok ? '' : ' disabled'}>${UI.trash}Remove</button>`;
 }
 function accountMenu(){
   return `<div class="who" role="presentation"><b>Maria Okafor</b><span>Media director · Ministry plan</span></div><hr><button role="menuitem" data-act="acct">${UI.gear}Account settings</button>${launcherVersion ? `<hr><div class="who ver" role="presentation"><span class="mono">Pillar Launcher ${launcherVersion}</span></div>` : ''}`;
@@ -338,6 +450,7 @@ document.addEventListener('click', e => {
   switch (b.dataset.act) {
     case 'section':
       S.section = v;
+      S.detail = null;
       $$('.tab').forEach(t => t.dataset.v === v ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current'));
       ['launcher','templates','services'].forEach(s => { $('#v-' + s).hidden = s !== v; });
       $('#h1').textContent = H1[v];
@@ -361,7 +474,9 @@ document.addEventListener('click', e => {
       render(); break;
     }
     case 'remove': a.ver = null; a.running = false; toast(`${a.name} removed · ${a.size} MB freed`); render(); break;
-    case 'more': openPop(b, moreMenu(a), 'menu', `${a.name} options`); break;
+    case 'more': openPop(b, moreMenu(a, !!b.closest('#v-detail')), 'menu', `${a.name} options`); break;
+    case 'detail': openDetail(id); break;
+    case 'dclose': closeDetail(); break;
     case 'notes': openNotes(a); break;
     case 'dlg-close': break;
     case 'notify': {
@@ -390,6 +505,13 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     if (!scrim.hidden) { closeDlg(); return; }
     if (!pop.hidden) { closePop(true); return; }
+    if (S.detail) { closeDetail(); return; }
+  }
+  if (S.detail && pop.hidden && scrim.hidden && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.target.closest('input')) {
+    const k = e.key === 'ArrowLeft' ? 'd-prev' : 'd-next';
+    openDetail(neighbor(S.detail, e.key === 'ArrowLeft' ? -1 : 1).id);
+    $(`[data-k="${k}"]`).focus({preventScroll:true});
+    return;
   }
   if (!pop.hidden && pop.contains(document.activeElement) && (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Home' || e.key === 'End')) {
     e.preventDefault();
@@ -423,6 +545,16 @@ setInterval(() => {
   }
   if (changed) render();
 }, 100);
+
+/* Background: faint outline stickers of the suite's app icons, scattered behind everything */
+(function drawBackground(){
+  // [app, center x, center y, size, rotation] in a 1440 × 900 frame that covers the window
+  const S_ = [['present',300,150,130,-12],['photo',760,92,90,10],['design',1130,175,150,8],['checkin',1430,70,96,-6],
+    ['plan',70,390,140,9],['docs',560,470,100,-7],['live',1385,430,124,-10],['sheets',985,575,132,12],
+    ['sound',235,725,122,-9],['lights',715,815,112,-14],['cut',1265,790,150,7],['sites',40,868,104,12]];
+  const g = S_.map(([id, x, y, size, r]) => `<g class="s" style="--c:var(--a-${id})" transform="translate(${x} ${y}) rotate(${r}) scale(${size / 48}) translate(-32 -30)"><path class="face" d="${SQ}"/><g class="g" transform="translate(14 12) scale(1.5)">${ICONS[id]}</g></g>`).join('');
+  $('#bg').innerHTML = `<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">${g}</svg>`;
+})();
 
 render();
 paintPill();
