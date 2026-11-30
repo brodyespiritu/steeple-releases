@@ -53,7 +53,7 @@ const UI = {
 // and the latest version, size, release date and platforms from the published app list (apps.json).
 // Apps that aren't in the list yet show as "In development".
 const APPS = [
-  {desc:"Lyrics, scripture and announcements on every screen, plus a stage display for the band.",id:'present',name:'Pillar Present',cat:'Worship slides'},
+  {desc:"Lyrics, scripture and announcements on the big screen, plus a stage display for the band.",id:'present',name:'Pillar Present',cat:'Worship slides'},
   {desc:"Switch cameras, add lower thirds and stream to YouTube and Facebook at once.",id:'live',name:'Pillar Live',cat:'Streaming'},
   {desc:"Build the order of service and schedule volunteers for every Sunday.",id:'plan',name:'Pillar Plan',cat:'Service planning'},
   {desc:"Sermon series art, slides and social posts from church-ready templates.",id:'design',name:'Pillar Design',cat:'Graphics'},
@@ -74,8 +74,8 @@ const RUN = [['8:45 AM','Pre-service loop','present'],['9:00 AM','Livestream','l
 const H1 = {launcher:'Apps',templates:'Templates',services:'This Sunday'};
 // Details view content: a longer description and three church-specific features per app.
 const INFO = {
-  present:{about:"Build each Sunday's slides from your song library, scripture and announcements, then run them on the sanctuary screens, the livestream and the stage display at once. ProPresenter libraries import as they are, so your songs and backgrounds come with you.",
-    features:[["Stage display for the band","Current and next slide, chord charts, a clock and countdowns on a confidence monitor."],["Songs from CCLI SongSelect","Import lyrics by title or CCLI number, with song usage reported for your license."],["Scripture built in","Type a reference like Isaiah 40:1–11 and get slides in your church's Bible version, even offline."]]},
+  present:{about:"Build each Sunday's slides from your song library, scripture and announcements, then run them on the sanctuary screen and a stage display for the platform.",
+    features:[["Stage display for the band","Current and next slide, a clock, a countdown and messages from the booth."],["Song import","Bring songs in from lyrics files, including the ones you download from SongSelect, with copyright and song numbers kept for your slides."],["Image and video backgrounds","Put a still or moving background behind any slide."]]},
   live:{about:"Switch between cameras, put a speaker's name or a verse on screen, and send the service to every platform from one window.",
     features:[["Built for volunteers","Big camera buttons and a clear preview that a first-time volunteer can run on Sunday."],["Titles and scripture on screen","Type a speaker's name or a verse and put it over any camera as a lower third."],["Stream everywhere at once","Go live on YouTube, Facebook and your church website at the same time."]]},
   plan:{about:"Lay out each service minute by minute, assign songs and readers, and schedule every team from one calendar. Planning Center data imports, so past services and team rosters come along.",
@@ -88,10 +88,10 @@ const INFO = {
     features:[["Clips from the sermon","Mark highlights while you watch and get vertical clips ready to post."],["Captions that get scripture right","Captions styled to your brand, with book names and references spelled correctly."],["Every service in one place","Each Sunday's recording is filed by date and sermon series."]]},
   sound:{about:"Record or import the sermon, clean up the room sound, and publish it as a podcast episode with show notes. Audition sessions open as they are.",
     features:[["One-click cleanup","Reduce sanctuary echo, air-conditioning hum and coughs without an audio engineer."],["Publish to podcast apps","Episodes go to Apple Podcasts and Spotify with artwork from your sermon series."],["Trim to the sermon","Cut the music and announcements from the full service recording in a few clicks."]]},
-  paper:{about:"Write the weekly bulletin, sermon notes and letters to your congregation with layouts that print cleanly on any office printer. Word files open and save as they are, so staff keep sharing documents the way they do now.",
-    features:[["Bulletin layouts","Fold-ready weekly bulletins with the order of worship already laid out."],["Sermon notes with blanks","Note sheets with fill-in blanks for the congregation to follow along."],["Works with Word","Open and save .docx files, so nothing changes for volunteers."]]},
-  sheets:{about:"Track ministry budgets, weekly attendance and giving with templates made for churches. Excel files open and save as they are, so your treasurer's spreadsheets keep working.",
-    features:[["Ministry budgets","Budget against actual for each ministry, ready for the finance meeting."],["Attendance by service","Log each service's attendance and see the trend across the year."],["Works with Excel","Open and save the .xlsx files your treasurer already uses."]]}
+  paper:{about:"Write the weekly bulletin, sermon notes and letters to your congregation with layouts that print cleanly on any office printer. Word files open and save, so staff keep sharing documents the way they do now.",
+    features:[["Bulletin layouts","Weekly bulletins with the order of worship, the week ahead and giving already laid out."],["Sermon note sheets","Note sheets with the passage, a three-point outline, discussion questions and space to write."],["Opens Word documents","Open and save .docx files, so nothing changes for volunteers."]]},
+  sheets:{about:"Track ministry budgets, weekly attendance and giving with templates made for churches. Excel files open and save, so your treasurer's spreadsheets keep working.",
+    features:[["Ministry budgets","Budget against actual for each ministry, ready for the finance meeting."],["Attendance by service","Log each service's attendance and see the trend across the year."],["Opens Excel files","Open and save the .xlsx files your treasurer already uses."]]}
 };
 // Real screenshots per app (files in src/renderer/shots). Apps without real screenshots get no gallery.
 const SHOTS = {
