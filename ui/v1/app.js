@@ -527,7 +527,13 @@ document.addEventListener('click', e => {
     case 'nightly-on': setChannel('nightly'); break;
     case 'lu':
       if (!bridge) break;
-      if (lu.status === 'ready') bridge.installUpdate();
+      if (lu.status === 'ready') {
+        // The window closes while macOS installs; opening it again early cancels the install. Say so first.
+        $('#pillText').textContent = 'Installing · reopens by itself';
+        $('#pillBtn').hidden = true;
+        toast('Pillar will close and reopen by itself in a minute');
+        setTimeout(() => bridge.installUpdate(), 2200);
+      }
       else { onUpdateState({...lu, status:'downloading', percent:0}); bridge.downloadUpdate(); }
       break;
   }
