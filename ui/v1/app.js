@@ -7,7 +7,7 @@ const ICONS = {
   photo:'<rect x="2.5" y="4" width="19" height="16" rx="4"/><path d="m3 16.8 5-5 4.2 4.2 2.6-2.6 4.6 4.6M16.2 8.6h.01"/>',
   cut:'<rect x="2.5" y="5" width="19" height="15.5" rx="4"/><path d="M2.5 10.2h19M8.6 5l2.4 5.2M14.4 5l2.4 5.2"/>',
   sound:'<path d="M5 10v4M9.3 6v12M13.7 8.5v7M18 10.5v3"/>',
-  docs:'<path d="M8 2.5h5.6l5.4 5.4V17.5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-11a4 4 0 0 1 4-4z"/><path d="M13.6 2.5v3.4a2 2 0 0 0 2 2H19M8.5 13.5h7"/>',
+  docs:'<path d="M8 2.5h5.6l5.4 5.4V17.5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-11a4 4 0 0 1 4-4z"/><path d="M13.6 2.5v3.4a2 2 0 0 0 2 2H19M8.5 12.5h7M8.5 16.5h4.5"/>',
   sheets:'<rect x="3" y="3.5" width="18" height="17" rx="4"/><path d="M3 10h18M3 14.5h18M10 3.5v17"/>',
   lights:'<path d="M12 2.5a6.5 6.5 0 0 0-3.9 11.7c.6.5 1 1.2 1 2v.8h5.8v-.8c0-.8.4-1.5 1-2A6.5 6.5 0 0 0 12 2.5z"/><path d="M10 20.8h4"/>',
   checkin:'<rect x="3.5" y="3" width="17" height="18" rx="4"/><circle cx="12" cy="10" r="2.7"/><path d="M7.8 17a4.2 4.2 0 0 1 8.4 0"/>',
@@ -57,7 +57,7 @@ const APPS = [
   {desc:"Organize, edit and share event photos with presets made for sanctuary light.",id:'photo',name:'Pillar Photo',cat:'Photo editing',imp:'Reads Lightroom catalogs',size:534,rel:'2026-11-20',ver:'1.9.1',latest:'2.0.0'},
   {desc:"Turn sermons into short clips for social media, with captions added for you.",id:'cut',name:'Pillar Cut',cat:'Video editing',imp:'Opens Premiere Pro XML',size:745,rel:'2026-11-02',ver:null,latest:'0.9.2'},
   {desc:"Record, clean up and publish your sermon as a podcast episode.",id:'sound',name:'Pillar Sound',cat:'Audio & podcasts',imp:'Opens Audition sessions',size:221,rel:'2026-10-21',ver:null,latest:'1.2.0'},
-  {desc:"Write bulletins, sermon notes and letters with print-ready layouts.",id:'docs',name:'Pillar Docs',cat:'Documents',imp:'Opens and saves Word files',size:188,rel:'2026-10-14',ver:'5.3.0',latest:'5.3.0'},
+  {desc:"Write bulletins, sermon notes and letters with print-ready layouts.",id:'docs',name:'Pillar Paper',cat:'Documents',imp:'Opens and saves Word files',size:188,rel:'2026-10-14',ver:'5.3.0',latest:'5.3.0'},
   {desc:"Track budgets, attendance and giving with ministry templates built in.",id:'sheets',name:'Pillar Sheets',cat:'Spreadsheets',imp:'Opens and saves Excel files',size:204,rel:'2026-10-14',ver:'5.3.0',latest:'5.3.0'}
 ];
 const COMING = [
@@ -100,6 +100,11 @@ const SHOTS = {
     {src:'shots/present-1.jpg', cap:'The service playlist, with a song live on the audience screen'},
     {src:'shots/present-2.jpg', cap:'Scripture lookup, with Isaiah 40 on screen'},
     {src:'shots/present-3.jpg', cap:'The song editor, with sections tagged as you type'}
+  ],
+  docs:[
+    {src:'shots/paper-1.jpg', cap:'A Sunday bulletin from the built-in church templates'},
+    {src:'shots/paper-2.jpg', cap:'Sermon notes with scripture, the big idea and an outline'},
+    {src:'shots/paper-3.jpg', cap:'Church templates: bulletins, sermon notes, letters and minutes'}
   ]
 };
 
