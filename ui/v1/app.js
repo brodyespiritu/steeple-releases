@@ -53,15 +53,15 @@ const UI = {
 // and the latest version, size, release date and platforms from the published app list (apps.json).
 // Apps that aren't in the list yet show as "In development".
 const APPS = [
-  {desc:"Lyrics, scripture and announcements on every screen, plus a stage display for the band.",id:'present',name:'Pillar Present',cat:'Worship slides',imp:'Imports ProPresenter libraries'},
-  {desc:"Switch cameras, add lower thirds and stream to YouTube and Facebook at once.",id:'live',name:'Pillar Live',cat:'Streaming',imp:'Opens vMix presets'},
-  {desc:"Build the order of service and schedule volunteers for every Sunday.",id:'plan',name:'Pillar Plan',cat:'Service planning',imp:'Imports from Planning Center'},
-  {desc:"Sermon series art, slides and social posts from church-ready templates.",id:'design',name:'Pillar Design',cat:'Graphics',imp:'Imports Canva designs as PDF'},
-  {desc:"Organize, edit and share event photos with presets made for sanctuary light.",id:'photo',name:'Pillar Photo',cat:'Photo editing',imp:'Reads Lightroom catalogs'},
-  {desc:"Turn sermons into short clips for social media, with captions added for you.",id:'cut',name:'Pillar Cut',cat:'Video editing',imp:'Opens Premiere Pro XML'},
-  {desc:"Record, clean up and publish your sermon as a podcast episode.",id:'sound',name:'Pillar Sound',cat:'Audio & podcasts',imp:'Opens Audition sessions'},
-  {desc:"Write bulletins, sermon notes and letters with print-ready layouts.",id:'paper',name:'Pillar Paper',cat:'Documents',imp:'Opens and saves Word files'},
-  {desc:"Track budgets, attendance and giving with ministry templates built in.",id:'sheets',name:'Pillar Sheets',cat:'Spreadsheets',imp:'Opens and saves Excel files'}
+  {desc:"Lyrics, scripture and announcements on every screen, plus a stage display for the band.",id:'present',name:'Pillar Present',cat:'Worship slides'},
+  {desc:"Switch cameras, add lower thirds and stream to YouTube and Facebook at once.",id:'live',name:'Pillar Live',cat:'Streaming'},
+  {desc:"Build the order of service and schedule volunteers for every Sunday.",id:'plan',name:'Pillar Plan',cat:'Service planning'},
+  {desc:"Sermon series art, slides and social posts from church-ready templates.",id:'design',name:'Pillar Design',cat:'Graphics'},
+  {desc:"Organize, edit and share event photos with presets made for sanctuary light.",id:'photo',name:'Pillar Photo',cat:'Photo editing'},
+  {desc:"Turn sermons into short clips for social media, with captions added for you.",id:'cut',name:'Pillar Cut',cat:'Video editing'},
+  {desc:"Record, clean up and publish your sermon as a podcast episode.",id:'sound',name:'Pillar Sound',cat:'Audio & podcasts'},
+  {desc:"Write bulletins, sermon notes and letters with print-ready layouts.",id:'paper',name:'Pillar Paper',cat:'Documents'},
+  {desc:"Track budgets, attendance and giving with ministry templates built in.",id:'sheets',name:'Pillar Sheets',cat:'Spreadsheets'}
 ].map(a => ({...a, ver:null, latest:null, size:null, rel:null, platforms:'', avail:false, task:null}));
 const COMING = [
   {desc:"Lighting cues that follow the service automatically.",id:'lights',name:'Pillar Lights',cat:'Lighting',when:'Spring'},
@@ -76,8 +76,8 @@ const H1 = {launcher:'Apps',templates:'Templates',services:'This Sunday'};
 const INFO = {
   present:{about:"Build each Sunday's slides from your song library, scripture and announcements, then run them on the sanctuary screens, the livestream and the stage display at once. ProPresenter libraries import as they are, so your songs and backgrounds come with you.",
     features:[["Stage display for the band","Current and next slide, chord charts, a clock and countdowns on a confidence monitor."],["Songs from CCLI SongSelect","Import lyrics by title or CCLI number, with song usage reported for your license."],["Scripture built in","Type a reference like Isaiah 40:1–11 and get slides in your church's Bible version, even offline."]]},
-  live:{about:"Switch between cameras, add lower thirds for speakers and songs, and send the service to every platform from one window. vMix presets open as they are, so your camera setup carries over.",
-    features:[["Built for volunteers","Big camera buttons and a clear preview that a first-time volunteer can run on Sunday."],["Lower thirds from your plan","Speaker names, song titles and scripture references come straight from Pillar Plan."],["Stream everywhere at once","Go live on YouTube, Facebook and your church website at the same time."]]},
+  live:{about:"Switch between cameras, put a speaker's name or a verse on screen, and send the service to every platform from one window.",
+    features:[["Built for volunteers","Big camera buttons and a clear preview that a first-time volunteer can run on Sunday."],["Titles and scripture on screen","Type a speaker's name or a verse and put it over any camera as a lower third."],["Stream everywhere at once","Go live on YouTube, Facebook and your church website at the same time."]]},
   plan:{about:"Lay out each service minute by minute, assign songs and readers, and schedule every team from one calendar. Planning Center data imports, so past services and team rosters come along.",
     features:[["Service order with timings","Drag items into order and see when each one starts and how long the service runs."],["Volunteer scheduling","Send requests to each team, see who accepted and find a sub when someone can't make it."],["Cues for Present and Live","Songs, scripture and lower thirds flow into slides and the stream on their own."]]},
   design:{about:"Make sermon series art, slide backgrounds, bulletin covers and social posts sized for every platform. Canva designs import as PDF, so nothing has to be rebuilt.",
@@ -89,7 +89,7 @@ const INFO = {
   sound:{about:"Record or import the sermon, clean up the room sound, and publish it as a podcast episode with show notes. Audition sessions open as they are.",
     features:[["One-click cleanup","Reduce sanctuary echo, air-conditioning hum and coughs without an audio engineer."],["Publish to podcast apps","Episodes go to Apple Podcasts and Spotify with artwork from your sermon series."],["Trim to the sermon","Cut the music and announcements from the full service recording in a few clicks."]]},
   paper:{about:"Write the weekly bulletin, sermon notes and letters to your congregation with layouts that print cleanly on any office printer. Word files open and save as they are, so staff keep sharing documents the way they do now.",
-    features:[["Bulletin layouts","Fold-ready weekly bulletins with the order of service pulled from Pillar Plan."],["Sermon notes with blanks","Note sheets with fill-in blanks for the congregation to follow along."],["Works with Word","Open and save .docx files, so nothing changes for volunteers."]]},
+    features:[["Bulletin layouts","Fold-ready weekly bulletins with the order of worship already laid out."],["Sermon notes with blanks","Note sheets with fill-in blanks for the congregation to follow along."],["Works with Word","Open and save .docx files, so nothing changes for volunteers."]]},
   sheets:{about:"Track ministry budgets, weekly attendance and giving with templates made for churches. Excel files open and save as they are, so your treasurer's spreadsheets keep working.",
     features:[["Ministry budgets","Budget against actual for each ministry, ready for the finance meeting."],["Attendance by service","Log each service's attendance and see the trend across the year."],["Works with Excel","Open and save the .xlsx files your treasurer already uses."]]}
 };
@@ -109,6 +109,11 @@ const SHOTS = {
     {src:'shots/design-1.jpg', cap:'The Advent series graphic in the editor'},
     {src:'shots/design-2.jpg', cap:'Church templates, blank sizes and your brand kit'},
     {src:'shots/design-3.jpg', cap:'The same design resized for Instagram in one click'}
+  ],
+  live:[
+    {src:'shots/live-1.jpg', cap:'The console on air, with a lower third over the stage camera'},
+    {src:'shots/live-2.jpg', cap:'Adding a scripture title'},
+    {src:'shots/live-3.jpg', cap:'Streaming to YouTube, Facebook and your own server at once'}
   ],
   sheets:[
     {src:'shots/sheets-1.jpg', cap:'A ministry budget with budget against actual'},
