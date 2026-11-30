@@ -13,6 +13,20 @@
           "size": 25422333
         }
       }
+    },
+    "paper": {
+      "name": "Pillar Paper",
+      "bundle": "Pillar Paper.app",
+      "bundleId": "church.pillar.paper",
+      "version": "0.18.1",
+      "released": "2026-11-30",
+      "builds": {
+        "arm64": {
+          "url": "https://github.com/brodyespiritu/pillar-apps/releases/download/paper-v0.18.1/Pillar-Paper-0.18.1-arm64.zip",
+          "sha512": "OBJ2g1ZpH4oA/H0J2BakqioikTa5kkz2kDJXgPq6UoWsxHbgkvQp3lFgWJJnQlVxROsKaudukK88gt2RAdrtlw==",
+          "size": 70062791
+        }
+      }
     }
   }
 }
