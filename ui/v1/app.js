@@ -1,17 +1,17 @@
 // Pillar Launcher renderer: app catalog, templates, run of show, and the launcher update pill.
 const ICONS = {
-  present:'<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 8.5h10M8.5 11.5h7M12 16v4M8 20h8"/>',
-  live:'<rect x="2.5" y="6.5" width="13" height="11" rx="2"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/>',
-  plan:'<rect x="4" y="4.5" width="16" height="16" rx="2"/><path d="M8 2.5v4M16 2.5v4M4 9.5h16"/>',
-  design:'<path d="M12 21v-5.5"/><path d="M5.5 13.5 12 3l6.5 10.5L12 17z"/>',
-  photo:'<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/>',
-  cut:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7.5 6l2 4M13 6l2 4M18.5 6l2 4"/>',
-  sound:'<path d="M7 8.5v7M10.5 5v14M14 8v8M17.5 10v4"/>',
-  docs:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',
-  sheets:'<rect x="3.5" y="4" width="17" height="16" rx="1.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4v16"/>',
-  lights:'<path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/><path d="M9.5 19h5"/>',
-  checkin:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="10" r="2.6"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/>',
-  sites:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.6 3.5 5.4 3.5 8.5s-1.1 5.9-3.5 8.5c-2.4-2.6-3.5-5.4-3.5-8.5s1.1-5.9 3.5-8.5z"/>',
+  present:'<rect x="2.5" y="3.5" width="19" height="13" rx="4"/><path d="M12 16.5v4M8 20.5h8M8.5 10h7"/>',
+  live:'<rect x="2" y="6" width="13.5" height="12" rx="4"/><path d="M15.5 10.4l3.9-2.5c.9-.6 2.1.1 2.1 1.2v5.8c0 1.1-1.2 1.8-2.1 1.2l-3.9-2.5z"/>',
+  plan:'<rect x="3" y="4.5" width="18" height="16.5" rx="4"/><path d="M8 2.5v4M16 2.5v4M3 10.5h18M8 15.5h.01M12 15.5h.01M16 15.5h.01"/>',
+  design:'<path d="M12 2.8 18.6 13 12 19 5.4 13z"/><path d="M12 19v2.7M12 9.5v3.4"/>',
+  photo:'<rect x="2.5" y="4" width="19" height="16" rx="4"/><path d="m3 16.8 5-5 4.2 4.2 2.6-2.6 4.6 4.6M16.2 8.6h.01"/>',
+  cut:'<rect x="2.5" y="5" width="19" height="15.5" rx="4"/><path d="M2.5 10.2h19M8.6 5l2.4 5.2M14.4 5l2.4 5.2"/>',
+  sound:'<path d="M5 10v4M9.3 6v12M13.7 8.5v7M18 10.5v3"/>',
+  docs:'<path d="M8 2.5h5.6l5.4 5.4V17.5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-11a4 4 0 0 1 4-4z"/><path d="M13.6 2.5v3.4a2 2 0 0 0 2 2H19M8.5 13.5h7"/>',
+  sheets:'<rect x="3" y="3.5" width="18" height="17" rx="4"/><path d="M3 10h18M3 14.5h18M10 3.5v17"/>',
+  lights:'<path d="M12 2.5a6.5 6.5 0 0 0-3.9 11.7c.6.5 1 1.2 1 2v.8h5.8v-.8c0-.8.4-1.5 1-2A6.5 6.5 0 0 0 12 2.5z"/><path d="M10 20.8h4"/>',
+  checkin:'<rect x="3.5" y="3" width="17" height="18" rx="4"/><circle cx="12" cy="10" r="2.7"/><path d="M7.8 17a4.2 4.2 0 0 1 8.4 0"/>',
+  sites:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3z"/>',
   pillar:'<path d="M4.5 4.5h15M6.5 7h11M8.5 7v10.5M12 7v10.5M15.5 7v10.5M6.5 17.5h11M4.5 20h15"/>'
 };
 const SQ = 'M32 6C13.76 6 8 11.76 8 30S13.76 54 32 54S56 48.24 56 30S50.24 6 32 6Z';
@@ -100,6 +100,13 @@ const S = {section:'launcher',q:'',notify:new Set(),detail:null};   // detail: i
 const bridge = window.steeple;      // set by src/preload.js; absent when the page is opened outside the app
 let lu = {status:'idle', version:null, percent:0};
 let launcherVersion = '';
+let channel = null;   // 'stable' | 'nightly'; stays null on launchers older than 1.0.5, which can't switch
+// 1.0.5-nightly.202611300512 → "1.0.5 nightly · Nov 30"
+function fmtVersion(v){
+  const m = /^(\d+\.\d+\.\d+)-nightly\.(\d{4})(\d{2})(\d{2})/.exec(v || '');
+  return m ? `${m[1]} nightly · ${MON[+m[3] - 1]} ${+m[4]}` : v;
+}
+const isNightlyVersion = v => /-nightly\./.test(v || '');
 
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
@@ -373,7 +380,31 @@ function moreMenu(a, inDetail){
   return `${first}${whatsNew}<hr><button role="menuitem" class="danger" data-act="remove" data-id="${a.id}"${ok ? '' : ' disabled'}>${UI.trash}Remove</button>`;
 }
 function accountMenu(){
-  return `<div class="who" role="presentation"><b>Maria Okafor</b><span>Media director · Ministry plan</span></div><hr><button role="menuitem" data-act="acct">${UI.gear}Account settings</button>${launcherVersion ? `<hr><div class="who ver" role="presentation"><span class="mono">Pillar Launcher ${launcherVersion}</span></div>` : ''}`;
+  const nightly = channel === null ? '' : `<button role="menuitemcheckbox" class="sw-row" aria-checked="${channel === 'nightly'}" data-act="nightly"><span class="sw-t"><b>Nightly builds</b><span>Early features, less tested</span></span><span class="sw" aria-hidden="true"></span></button>`;
+  const ver = launcherVersion ? `<hr><div class="who ver" role="presentation"><span class="mono">Pillar Launcher ${fmtVersion(launcherVersion)}</span></div>` : '';
+  return `<div class="who" role="presentation"><b>Maria Okafor</b><span>Media director · Ministry plan</span></div><hr><button role="menuitem" data-act="acct">${UI.gear}Account settings</button>${nightly}${ver}`;
+}
+// Turning nightly on asks first; turning it off is one click.
+function openNightlyConsent(){
+  dlgReturn = document.activeElement;
+  dlg.innerHTML = `<div class="dlg-h"><div><h2 id="dlgTitle">Turn on nightly builds?</h2></div><button class="dlg-x" data-act="dlg-close" aria-label="Close">${UI.x}</button></div>
+    <p class="dlg-p">You'll get new launcher features before they're fully tested. Expect the odd bug, and switch back to stable any time from this menu.</p>
+    <div class="dlg-f"><button class="btn btn-update" data-act="nightly-on">Turn on</button><button class="btn btn-open" data-act="dlg-close">Cancel</button></div>`;
+  scrim.hidden = false;
+  dlg.querySelector('[data-act="dlg-close"].btn').focus();
+}
+function setChannel(next){
+  if (!bridge || !bridge.setChannel) return;
+  channel = next;
+  paintChannel();
+  bridge.setChannel(next);
+  toast(next === 'nightly' ? 'Nightly builds on' : 'Back on stable builds');
+}
+// "Nightly" chip by the logo while this launcher is a nightly build.
+function paintChannel(){
+  let chip = $('#chanChip');
+  if (!chip) { chip = document.createElement('span'); chip.id = 'chanChip'; chip.className = 'chan'; chip.textContent = 'Nightly'; $('.logo').appendChild(chip); }
+  chip.hidden = !isNightlyVersion(launcherVersion);
 }
 
 /* What's new dialog */
@@ -424,7 +455,8 @@ function paintPill(){
   pill.dataset.state = st === 'available' ? 'needed' : st;
   bar.hidden = st !== 'downloading';
   btn.hidden = st === 'downloading';
-  if (st === 'available') { txt.textContent = 'Update needed'; btn.textContent = 'Update'; btn.setAttribute('aria-label', `Update Pillar Launcher to ${lu.version}`); }
+  if (st === 'available' && lu.downgrade) { txt.textContent = 'Stable build available'; btn.textContent = 'Switch'; btn.setAttribute('aria-label', `Switch Pillar Launcher to stable ${lu.version}`); }
+  else if (st === 'available') { txt.textContent = 'Update needed'; btn.textContent = 'Update'; btn.setAttribute('aria-label', `Update Pillar Launcher to ${fmtVersion(lu.version)}`); }
   else if (st === 'downloading') { const p = Math.floor(lu.percent || 0); txt.textContent = `Downloading ${p}%`; $('#pillFill').style.width = p + '%'; }
   else if (st === 'ready') { txt.textContent = 'Update ready'; btn.textContent = 'Restart'; btn.setAttribute('aria-label', 'Restart Pillar Launcher to finish updating'); }
   else { txt.textContent = 'Update failed'; btn.textContent = 'Retry'; btn.setAttribute('aria-label', 'Retry the Pillar Launcher update'); }
@@ -491,6 +523,8 @@ document.addEventListener('click', e => {
     }
     case 'account': openPop(b, accountMenu(), 'menu', 'Account'); break;
     case 'acct': toast('Account settings open in your browser'); break;
+    case 'nightly': if (channel === 'nightly') setChannel('stable'); else openNightlyConsent(); break;
+    case 'nightly-on': setChannel('nightly'); break;
     case 'lu':
       if (!bridge) break;
       if (lu.status === 'ready') bridge.installUpdate();
@@ -561,12 +595,14 @@ paintPill();
 if (bridge) {
   bridge.onUpdateState(onUpdateState);
   bridge.updateState().then(onUpdateState);
+  if (bridge.getChannel) bridge.getChannel().then(c => { channel = c; });
   bridge.version().then(v => {
     launcherVersion = v;
+    paintChannel();
     // After a restart into a new version, say so once.
     try {
       const prev = localStorage.getItem('pillar.launcherVersion');
-      if (prev && prev !== v) toast(`Pillar Launcher updated to ${v}`);
+      if (prev && prev !== v) toast(`Pillar Launcher updated to ${fmtVersion(v)}`);
       localStorage.setItem('pillar.launcherVersion', v);
     } catch (e) { /* storage unavailable: skip the toast */ }
   });
