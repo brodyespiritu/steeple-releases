@@ -32,13 +32,13 @@
       "name": "Pillar Present",
       "bundle": "Pillar Present.app",
       "bundleId": "church.pillar.present",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "released": "2026-11-30",
       "builds": {
         "arm64": {
-          "url": "https://github.com/brodyespiritu/pillar-apps/releases/download/present-v0.1.0/Pillar-Present-0.1.0-arm64.zip",
-          "sha512": "Bwh8YB3xxpVQ11To/pWsO6fgCqzOhA5X5N7Qhs1OBH7YjrXz39VUL8Vt1g/5UVO8+cNC+ujd4ERoU2dNq4BPcg==",
-          "size": 4053156
+          "url": "https://github.com/brodyespiritu/pillar-apps/releases/download/present-v0.1.1/Pillar-Present-0.1.1-arm64.zip",
+          "sha512": "zrinBvdb+m62edOC1xdW0W2g89Q8TeTpEV/xQYLdOynMRk04Ax1uX1dq9WoIcD6ndRMA6Pn5wpAZn5lOXHKejA==",
+          "size": 4136971
         }
       }
     },
@@ -46,13 +46,13 @@
       "name": "Pillar Live",
       "bundle": "Pillar Live.app",
       "bundleId": "church.pillar.live",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "released": "2026-11-30",
       "builds": {
         "arm64": {
-          "url": "https://github.com/brodyespiritu/pillar-apps/releases/download/live-v0.1.0/Pillar-Live-0.1.0-arm64.zip",
-          "sha512": "mGudJW2udyD4cOCSTgJUlp6Msvs8Z74gHDznmFQByzSPXxWPB9W55mipq/tPREOt7dmNsVhDh3+C5A1c/BcWoQ==",
-          "size": 3965651
+          "url": "https://github.com/brodyespiritu/pillar-apps/releases/download/live-v0.1.1/Pillar-Live-0.1.1-arm64.zip",
+          "sha512": "RYlbUPU8VwyDCsCcaiHhuNMlfFxzhqTgqlBD4QFlvCxEemhtzP1tH9uBgx4wtFknvIc1y8aqr+7qGvLdSBqlHQ==",
+          "size": 4061912
         }
       }
     }
