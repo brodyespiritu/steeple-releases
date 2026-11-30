@@ -94,9 +94,17 @@ const INFO = {
     features:[["Ministry budgets","Budget against actual for each ministry, ready for the finance meeting."],["Attendance by service","Log each service's attendance and see the trend across the year."],["Works with Excel","Open and save the .xlsx files your treasurer already uses."]]}
 };
 const PLATFORMS = 'macOS, Windows';
+// Real screenshots per app (files in src/renderer/shots). Apps without real screenshots get no gallery.
+const SHOTS = {
+  present:[
+    {src:'shots/present-1.jpg', cap:'The service playlist, with a song live on the audience screen'},
+    {src:'shots/present-2.jpg', cap:'Scripture lookup, with Isaiah 40 on screen'},
+    {src:'shots/present-3.jpg', cap:'The song editor, with sections tagged as you type'}
+  ]
+};
 
 
-const S = {section:'launcher',q:'',notify:new Set(),detail:null};   // detail: id of the app whose details are open
+const S = {section:'launcher',q:'',notify:new Set(),detail:null,shot:0};   // detail: id of the app whose details are open; shot: its gallery position
 const bridge = window.steeple;      // set by src/preload.js; absent when the page is opened outside the app
 let lu = {status:'idle', version:null, percent:0};
 let launcherVersion = '';
@@ -270,6 +278,7 @@ function renderDetail(){
       </div>
       <div class="dt-act">${detailAction(a)}${more}</div>
     </div>
+    ${galleryHtml(a)}
     <div class="dt-body">
       <div>
         <p class="dt-about">${esc(info.about)}</p>
@@ -289,10 +298,37 @@ function renderDetail(){
     </div>
   </div>`;
 }
+/* Screenshot gallery in app details */
+function galleryHtml(a){
+  const xs = SHOTS[a.id];
+  if (!xs || !xs.length) return '';
+  const i = Math.min(S.shot, xs.length - 1), x = xs[i], multi = xs.length > 1;
+  const nav = multi ? `<button class="gal-nav gal-prev" data-act="shot" data-v="-1" data-k="g-prev" aria-label="Previous screenshot">${UI.left}</button><button class="gal-nav gal-next" data-act="shot" data-v="1" data-k="g-next" aria-label="Next screenshot">${UI.right}</button>` : '';
+  const thumbs = multi ? `<div class="gal-thumbs">${xs.map((t, j) => `<button class="gal-th" data-act="shot-go" data-v="${j}" data-k="g-t${j}" aria-label="Screenshot ${j + 1}: ${esc(t.cap)}" aria-current="${j === i}"><img src="${t.src}" alt=""></button>`).join('')}</div>` : '';
+  return `<section class="gal" aria-label="Screenshots of ${esc(a.name)}">
+    <div class="gal-stage"><img class="gal-img" id="galImg" src="${x.src}" alt="${esc(x.cap)}">${nav}</div>
+    <p class="gal-cap"><span id="galCap">${esc(x.cap)}</span>${multi ? `<span class="mono" id="galNum">${i + 1} / ${xs.length}</span>` : ''}</p>
+    ${thumbs}
+  </section>`;
+}
+// Moves the gallery in place (no re-render, so focus and scroll stay put).
+function showShot(i){
+  const xs = SHOTS[S.detail];
+  if (!xs || xs.length < 2) return;
+  S.shot = (i + xs.length) % xs.length;
+  const x = xs[S.shot];
+  $('#galImg').src = x.src;
+  $('#galImg').alt = x.cap;
+  $('#galCap').textContent = x.cap;
+  $('#galNum').textContent = `${S.shot + 1} / ${xs.length}`;
+  $$('.gal-th').forEach((b, j) => b.setAttribute('aria-current', String(j === S.shot)));
+}
+
 let detailReturnY = 0;
 function openDetail(id){
   if (!S.detail) detailReturnY = window.scrollY;
   const switching = !!S.detail;
+  if (S.detail !== id) S.shot = 0;
   S.detail = id;
   render();
   if (!switching) { window.scrollTo(0, 0); $('[data-k="d-close"]').focus({preventScroll:true}); }
@@ -509,6 +545,8 @@ document.addEventListener('click', e => {
     case 'more': openPop(b, moreMenu(a, !!b.closest('#v-detail')), 'menu', `${a.name} options`); break;
     case 'detail': openDetail(id); break;
     case 'dclose': closeDetail(); break;
+    case 'shot': showShot(S.shot + Number(v)); break;
+    case 'shot-go': showShot(Number(v)); break;
     case 'notes': openNotes(a); break;
     case 'dlg-close': break;
     case 'notify': {
@@ -547,7 +585,8 @@ document.addEventListener('keydown', e => {
     if (!pop.hidden) { closePop(true); return; }
     if (S.detail) { closeDetail(); return; }
   }
-  if (S.detail && pop.hidden && scrim.hidden && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.target.closest('input')) {
+  if (S.detail && pop.hidden && scrim.hidden && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !(e.target.closest && e.target.closest('input'))) {
+    if ((SHOTS[S.detail] || []).length > 1) { e.preventDefault(); showShot(S.shot + (e.key === 'ArrowLeft' ? -1 : 1)); return; }
     const k = e.key === 'ArrowLeft' ? 'd-prev' : 'd-next';
     openDetail(neighbor(S.detail, e.key === 'ArrowLeft' ? -1 : 1).id);
     $(`[data-k="${k}"]`).focus({preventScroll:true});

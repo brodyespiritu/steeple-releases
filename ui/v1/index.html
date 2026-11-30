@@ -457,6 +457,24 @@ input{font:inherit;color:inherit}
 .sw-row[aria-checked="true"] .sw::after{transform:translateX(14px)}
 .chan{height:22px;padding:0 9px;border-radius:11px;display:inline-grid;place-items:center;background:#F3ECFF;color:#6B35D9;font-size:11.5px;font-weight:700;letter-spacing:.01em}
 .dlg-p{margin:14px 0 24px;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+
+/* Screenshot gallery in app details */
+.gal{padding-top:40px}
+.gal-stage{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16 / 10;max-height:640px;border-radius:22px;overflow:hidden;background:color-mix(in srgb,var(--c) 7%,var(--surface));border:1px solid var(--line)}
+.gal-img{width:100%;height:100%;object-fit:contain;display:block}
+.gal-nav{position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.94);color:var(--ink);box-shadow:0 4px 14px rgba(12,21,36,.16),0 0 0 1px rgba(12,21,36,.06);transition:background .15s,box-shadow .15s}
+.gal-nav:hover{background:#fff;box-shadow:0 6px 18px rgba(12,21,36,.2),0 0 0 1px rgba(12,21,36,.08)}
+.gal-nav .ui{width:18px;height:18px;stroke-width:2}
+.gal-prev{left:20px}
+.gal-next{right:20px}
+.gal-cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:16px 2px 0;font-size:14px;font-weight:600;color:var(--ink-2)}
+.gal-cap .mono{flex:none;color:var(--ink-3)}
+.gal-thumbs{display:flex;gap:12px;margin-top:12px;overflow-x:auto;padding:4px}
+.gal-th{flex:none;width:148px;aspect-ratio:16 / 10;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface);opacity:.5;transition:opacity .15s,box-shadow .15s}
+.gal-th img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.gal-th:hover{opacity:.85}
+.gal-th[aria-current="true"]{opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ac)}
+@media (max-width:560px){.gal-th{width:104px}.gal-nav{width:40px;height:40px;margin-top:-20px}.gal-prev{left:10px}.gal-next{right:10px}}
 </style>
 </head>
 <body>
