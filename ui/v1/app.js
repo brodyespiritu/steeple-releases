@@ -12,7 +12,7 @@ const ICONS = {
   lights:'<path d="M12 2.5a6.5 6.5 0 0 0-3.9 11.7c.6.5 1 1.2 1 2v.8h5.8v-.8c0-.8.4-1.5 1-2A6.5 6.5 0 0 0 12 2.5z"/><path d="M10 20.8h4"/>',
   checkin:'<rect x="3.5" y="3" width="17" height="18" rx="4"/><circle cx="12" cy="10" r="2.7"/><path d="M7.8 17a4.2 4.2 0 0 1 8.4 0"/>',
   sites:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3z"/>',
-  pillar:'<path d="M4.5 4.5h15M6.5 7h11M8.5 7v10.5M12 7v10.5M15.5 7v10.5M6.5 17.5h11M4.5 20h15"/>'
+  pillar:'<path d="M4.5 5h15M8 9v8M12 9v8M16 9v8M4.5 20.5h15"/>'
 };
 const SQ = 'M32 6C13.76 6 8 11.76 8 30S13.76 54 32 54S56 48.24 56 30S50.24 6 32 6Z';
 function ico(id, size, progress){
