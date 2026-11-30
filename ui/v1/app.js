@@ -105,6 +105,11 @@ const SHOTS = {
     {src:'shots/paper-1.jpg', cap:'A Sunday bulletin from the built-in church templates'},
     {src:'shots/paper-2.jpg', cap:'Sermon notes with scripture, the big idea and an outline'},
     {src:'shots/paper-3.jpg', cap:'Church templates: bulletins, sermon notes, letters and minutes'}
+  ],
+  design:[
+    {src:'shots/design-1.jpg', cap:'The Advent series graphic in the editor'},
+    {src:'shots/design-2.jpg', cap:'Church templates, blank sizes and your brand kit'},
+    {src:'shots/design-3.jpg', cap:'The same design resized for Instagram in one click'}
   ]
 };
 
