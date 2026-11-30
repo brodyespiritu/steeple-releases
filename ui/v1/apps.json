@@ -18,13 +18,27 @@
       "name": "Pillar Paper",
       "bundle": "Pillar Paper.app",
       "bundleId": "church.pillar.paper",
-      "version": "0.18.1",
+      "version": "0.19.0",
       "released": "2026-11-30",
       "builds": {
         "arm64": {
-          "url": "https://github.com/brodyespiritu/pillar-apps/releases/download/paper-v0.18.1/Pillar-Paper-0.18.1-arm64.zip",
-          "sha512": "OBJ2g1ZpH4oA/H0J2BakqioikTa5kkz2kDJXgPq6UoWsxHbgkvQp3lFgWJJnQlVxROsKaudukK88gt2RAdrtlw==",
-          "size": 70062791
+          "url": "https://github.com/brodyespiritu/pillar-apps/releases/download/paper-v0.19.0/Pillar-Paper-0.19.0-arm64.zip",
+          "sha512": "CTdawlvRh+mbH5cMWKp4teESido9kMoozEeqGCop2QYXxOaN/wN1QIdRtrYm+MYJUSGt4VqmKm28t2gPcijF/Q==",
+          "size": 70081365
+        }
+      }
+    },
+    "present": {
+      "name": "Pillar Present",
+      "bundle": "Pillar Present.app",
+      "bundleId": "church.pillar.present",
+      "version": "0.1.0",
+      "released": "2026-11-30",
+      "builds": {
+        "arm64": {
+          "url": "https://github.com/brodyespiritu/pillar-apps/releases/download/present-v0.1.0/Pillar-Present-0.1.0-arm64.zip",
+          "sha512": "Bwh8YB3xxpVQ11To/pWsO6fgCqzOhA5X5N7Qhs1OBH7YjrXz39VUL8Vt1g/5UVO8+cNC+ujd4ERoU2dNq4BPcg==",
+          "size": 4053156
         }
       }
     }
