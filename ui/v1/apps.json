@@ -69,6 +69,20 @@
           "size": 4381329
         }
       }
+    },
+    "photo": {
+      "name": "Pillar Photo",
+      "bundle": "Pillar Photo.app",
+      "bundleId": "church.pillar.photo",
+      "version": "0.23.0",
+      "released": "2026-11-30",
+      "builds": {
+        "arm64": {
+          "url": "https://github.com/brodyespiritu/pillar-apps/releases/download/photo-v0.23.0/Pillar-Photo-0.23.0-arm64.zip",
+          "sha512": "yohUEKul+iOdZ8bOhfh/hrd/apU40iBZK73I9H+jPBjT4hKWqj6558aoQxGQN1whjeYBb00QaV+uQKmgCtDhVw==",
+          "size": 33477536
+        }
+      }
     }
   }
 }

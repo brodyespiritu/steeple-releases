@@ -57,7 +57,7 @@ const APPS = [
   {desc:"Switch cameras, add lower thirds and stream to YouTube and Facebook at once.",id:'live',name:'Pillar Live',cat:'Streaming'},
   {desc:"Build the order of service and schedule volunteers for every Sunday.",id:'plan',name:'Pillar Plan',cat:'Service planning'},
   {desc:"Sermon series art, slides and social posts from church-ready templates.",id:'design',name:'Pillar Design',cat:'Graphics'},
-  {desc:"Organize, edit and share event photos with presets made for sanctuary light.",id:'photo',name:'Pillar Photo',cat:'Photo editing'},
+  {desc:"Organize, edit and export event photos with presets made for sanctuary light.",id:'photo',name:'Pillar Photo',cat:'Photo editing'},
   {desc:"Turn sermons into short clips for social media, with captions added for you.",id:'video',name:'Pillar Video',cat:'Video editing'},
   {desc:"Record, clean up and publish your sermon as a podcast episode.",id:'sound',name:'Pillar Sound',cat:'Audio & podcasts'},
   {desc:"Write bulletins, sermon notes and letters with print-ready layouts.",id:'paper',name:'Pillar Paper',cat:'Documents'},
@@ -82,8 +82,8 @@ const INFO = {
     features:[["Service order with timings","Drag items into order and see when each one starts and how long the service runs."],["Volunteer scheduling","Send requests to each team, see who accepted and find a sub when someone can't make it."],["Cues for Present and Live","Songs, scripture and lower thirds flow into slides and the stream on their own."]]},
   design:{about:"Make sermon series art, slide backgrounds, bulletin covers and social posts sized for every platform. Canva designs import as PDF, so nothing has to be rebuilt.",
     features:[["Templates for the church year","Series art for Advent, Lent and Easter, plus announcements and event promos."],["One design, every size","Resize a series graphic for slides, Instagram, YouTube and the bulletin in one click."],["Your church's brand kit","Your logo, colors and fonts are ready in every new design."]]},
-  photo:{about:"Bring in photos from Sunday services, baptisms and events, fix tricky sanctuary lighting in one click, and share albums with your congregation. Lightroom catalogs open as they are, so your edits stay put.",
-    features:[["Sanctuary lighting presets","Correct warm stage lights and dim rooms so faces look natural."],["Albums for every event","Photos sort themselves by service and event, ready to share with families."],["Straight to Design","Send an edited photo to Pillar Design for the bulletin or a social post."]]},
+  photo:{about:"Bring in photos from Sunday services, baptisms and events, fix tricky sanctuary lighting in one click, and export them sized for slides, print and the web. Lightroom Classic catalogs import with ratings, keywords and collections, and photos stay where they are.",
+    features:[["Sanctuary lighting presets","Correct warm stage lights and dim rooms so faces look natural, with presets for baptisms and church events too."],["Albums for every event","Gather each service's photos into an album, then rate and pick the best ones."],["Sizes for every use","Export for worship slides, the projector, the bulletin, the website or an email to families in one click."]]},
   video:{about:"Turn the service recording into short clips sized for Instagram, TikTok and YouTube Shorts, or a full edit for the screens. Captions are made on your Mac, so sermon audio never goes online.",
     features:[["Clips from the sermon","Switch to vertical in one click and drag to reframe the speaker, with templates for sermon clips, announcements and testimonies."],["Captions made on your Mac","Each spoken word is highlighted as it's said, in five caption styles, and any word is easy to fix."],["Clear sermon sound","Take out hum and hiss, and the music drops on its own when someone speaks."]]},
   sound:{about:"Record or import the sermon, clean up the room sound, and publish it as a podcast episode with show notes. Audition sessions open as they are.",
@@ -119,6 +119,11 @@ const SHOTS = {
     {src:'shots/sheets-1.jpg', cap:'A ministry budget with budget against actual'},
     {src:'shots/sheets-2.jpg', cap:'Church templates for budgets, attendance and giving'},
     {src:'shots/sheets-3.jpg', cap:'Attendance by service, with a four-week average'}
+  ],
+  photo:[
+    {src:'shots/photo-1.jpg', cap:'The Dim Sanctuary preset, with the church presets listed first'},
+    {src:'shots/photo-2.jpg', cap:'Before and after, side by side'},
+    {src:'shots/photo-3.jpg', cap:'Export sizes for slides, the projector, print and the web'}
   ],
   video:[
     {src:'shots/video-1.jpg', cap:'A vertical sermon clip, with captions made on the Mac'},
