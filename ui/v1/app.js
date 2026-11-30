@@ -5,7 +5,7 @@ const ICONS = {
   plan:'<rect x="3" y="4.5" width="18" height="16.5" rx="4"/><path d="M8 2.5v4M16 2.5v4M3 10.5h18M8 15.5h.01M12 15.5h.01M16 15.5h.01"/>',
   design:'<path d="M12 2.8 18.6 13 12 19 5.4 13z"/><path d="M12 19v2.7M12 9.5v3.4"/>',
   photo:'<rect x="2.5" y="4" width="19" height="16" rx="4"/><path d="m3 16.8 5-5 4.2 4.2 2.6-2.6 4.6 4.6M16.2 8.6h.01"/>',
-  cut:'<rect x="2.5" y="5" width="19" height="15.5" rx="4"/><path d="M2.5 10.2h19M8.6 5l2.4 5.2M14.4 5l2.4 5.2"/>',
+  video:'<rect x="2.5" y="5" width="19" height="15.5" rx="4"/><path d="M2.5 10.2h19M8.6 5l2.4 5.2M14.4 5l2.4 5.2"/>',
   sound:'<path d="M5 10v4M9.3 6v12M13.7 8.5v7M18 10.5v3"/>',
   paper:'<path d="M8 2.5h5.6l5.4 5.4V17.5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-11a4 4 0 0 1 4-4z"/><path d="M13.6 2.5v3.4a2 2 0 0 0 2 2H19M8.5 12.5h7M8.5 16.5h4.5"/>',
   sheets:'<rect x="3" y="3.5" width="18" height="17" rx="4"/><path d="M3 10h18M3 14.5h18M10 3.5v17"/>',
@@ -58,7 +58,7 @@ const APPS = [
   {desc:"Build the order of service and schedule volunteers for every Sunday.",id:'plan',name:'Pillar Plan',cat:'Service planning'},
   {desc:"Sermon series art, slides and social posts from church-ready templates.",id:'design',name:'Pillar Design',cat:'Graphics'},
   {desc:"Organize, edit and share event photos with presets made for sanctuary light.",id:'photo',name:'Pillar Photo',cat:'Photo editing'},
-  {desc:"Turn sermons into short clips for social media, with captions added for you.",id:'cut',name:'Pillar Cut',cat:'Video editing'},
+  {desc:"Turn sermons into short clips for social media, with captions added for you.",id:'video',name:'Pillar Video',cat:'Video editing'},
   {desc:"Record, clean up and publish your sermon as a podcast episode.",id:'sound',name:'Pillar Sound',cat:'Audio & podcasts'},
   {desc:"Write bulletins, sermon notes and letters with print-ready layouts.",id:'paper',name:'Pillar Paper',cat:'Documents'},
   {desc:"Track budgets, attendance and giving with ministry templates built in.",id:'sheets',name:'Pillar Sheets',cat:'Spreadsheets'}
@@ -69,7 +69,7 @@ const COMING = [
   {desc:"A church website with your sermon archive built in.",id:'sites',name:'Pillar Sites',cat:'Websites',when:'Fall'}
 ];
 const NOTES = {};   // release notes per app, from the app list
-const TEMPLATES = [['Worship slides','present'],['Sermon series art','design'],['Livestream lower third','live'],['Order of service','plan'],['Bulletin','paper'],['Ministry budget','sheets'],['Sanctuary presets','photo'],['Sermon clip','cut']];
+const TEMPLATES = [['Worship slides','present'],['Sermon series art','design'],['Livestream lower third','live'],['Order of service','plan'],['Bulletin','paper'],['Ministry budget','sheets'],['Sanctuary presets','photo'],['Sermon clip','video']];
 const RUN = [['8:45 AM','Pre-service loop','present'],['9:00 AM','Livestream','live'],['9:02 AM','Advent candle','present'],['9:05 AM','Worship: O Come, O Come, Emmanuel','present'],['9:25 AM','Scripture: Isaiah 40:1–11','present'],['9:30 AM','Sermon: Waiting in Hope','present'],['10:05 AM','Serving teams','plan']];
 const H1 = {launcher:'Apps',templates:'Templates',services:'This Sunday'};
 // Details view content: a longer description and three church-specific features per app.
@@ -84,8 +84,8 @@ const INFO = {
     features:[["Templates for the church year","Series art for Advent, Lent and Easter, plus announcements and event promos."],["One design, every size","Resize a series graphic for slides, Instagram, YouTube and the bulletin in one click."],["Your church's brand kit","Your logo, colors and fonts are ready in every new design."]]},
   photo:{about:"Bring in photos from Sunday services, baptisms and events, fix tricky sanctuary lighting in one click, and share albums with your congregation. Lightroom catalogs open as they are, so your edits stay put.",
     features:[["Sanctuary lighting presets","Correct warm stage lights and dim rooms so faces look natural."],["Albums for every event","Photos sort themselves by service and event, ready to share with families."],["Straight to Design","Send an edited photo to Pillar Design for the bulletin or a social post."]]},
-  cut:{about:"Turn the full service recording into short clips for Instagram, TikTok and YouTube Shorts, with captions added for you. Premiere Pro XML opens as it is, so existing projects carry over.",
-    features:[["Clips from the sermon","Mark highlights while you watch and get vertical clips ready to post."],["Captions that get scripture right","Captions styled to your brand, with book names and references spelled correctly."],["Every service in one place","Each Sunday's recording is filed by date and sermon series."]]},
+  video:{about:"Turn the service recording into short clips sized for Instagram, TikTok and YouTube Shorts, or a full edit for the screens. Captions are made on your Mac, so sermon audio never goes online.",
+    features:[["Clips from the sermon","Switch to vertical in one click and drag to reframe the speaker, with templates for sermon clips, announcements and testimonies."],["Captions made on your Mac","Each spoken word is highlighted as it's said, in five caption styles, and any word is easy to fix."],["Clear sermon sound","Take out hum and hiss, and the music drops on its own when someone speaks."]]},
   sound:{about:"Record or import the sermon, clean up the room sound, and publish it as a podcast episode with show notes. Audition sessions open as they are.",
     features:[["One-click cleanup","Reduce sanctuary echo, air-conditioning hum and coughs without an audio engineer."],["Publish to podcast apps","Episodes go to Apple Podcasts and Spotify with artwork from your sermon series."],["Trim to the sermon","Cut the music and announcements from the full service recording in a few clicks."]]},
   paper:{about:"Write the weekly bulletin, sermon notes and letters to your congregation with layouts that print cleanly on any office printer. Word files open and save, so staff keep sharing documents the way they do now.",
@@ -119,6 +119,11 @@ const SHOTS = {
     {src:'shots/sheets-1.jpg', cap:'A ministry budget with budget against actual'},
     {src:'shots/sheets-2.jpg', cap:'Church templates for budgets, attendance and giving'},
     {src:'shots/sheets-3.jpg', cap:'Attendance by service, with a four-week average'}
+  ],
+  video:[
+    {src:'shots/video-1.jpg', cap:'A vertical sermon clip, with captions made on the Mac'},
+    {src:'shots/video-2.jpg', cap:'The mixer, with the sermon cleaned of background noise'},
+    {src:'shots/video-3.jpg', cap:'A vertical clip exported and checked, ready to upload'}
   ]
 };
 
@@ -679,7 +684,7 @@ window.addEventListener('scroll', () => closePop(false), {passive:true});
   // [app, center x, center y, size, rotation] in a 1440 × 900 frame that covers the window
   const S_ = [['present',300,150,130,-12],['photo',760,92,90,10],['design',1130,175,150,8],['checkin',1430,70,96,-6],
     ['plan',70,390,140,9],['paper',560,470,100,-7],['live',1385,430,124,-10],['sheets',985,575,132,12],
-    ['sound',235,725,122,-9],['lights',715,815,112,-14],['cut',1265,790,150,7],['sites',40,868,104,12]];
+    ['sound',235,725,122,-9],['lights',715,815,112,-14],['video',1265,790,150,7],['sites',40,868,104,12]];
   const g = S_.map(([id, x, y, size, r]) => `<g class="s" style="--c:var(--a-${id})" transform="translate(${x} ${y}) rotate(${r}) scale(${size / 48}) translate(-32 -30)"><path class="face" d="${SQ}"/><g class="g" transform="translate(14 12) scale(1.5)">${ICONS[id]}</g></g>`).join('');
   $('#bg').innerHTML = `<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">${g}</svg>`;
 })();
