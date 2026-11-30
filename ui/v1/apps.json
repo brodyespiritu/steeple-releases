@@ -1,3 +1,18 @@
 {
-  "apps": {}
+  "apps": {
+    "sheets": {
+      "name": "Pillar Sheets",
+      "bundle": "Pillar Sheets.app",
+      "bundleId": "church.pillar.sheets",
+      "version": "0.20.0",
+      "released": "2026-11-30",
+      "builds": {
+        "arm64": {
+          "url": "https://github.com/brodyespiritu/pillar-apps/releases/download/sheets-v0.20.0/Pillar-Sheets-0.20.0-arm64.zip",
+          "sha512": "Os3pjV47E0yOxNFqv68aYj385R9LfDQiVtWKOf6jcqGqZLJXGP8hJcl2G3dI/JB8gVVZKX/4Tjgyvuw/mZSPFQ==",
+          "size": 25422333
+        }
+      }
+    }
+  }
 }
