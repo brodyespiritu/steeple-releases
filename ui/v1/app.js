@@ -110,6 +110,11 @@ const SHOTS = {
     {src:'shots/design-1.jpg', cap:'The Advent series graphic in the editor'},
     {src:'shots/design-2.jpg', cap:'Church templates, blank sizes and your brand kit'},
     {src:'shots/design-3.jpg', cap:'The same design resized for Instagram in one click'}
+  ],
+  sheets:[
+    {src:'shots/sheets-1.jpg', cap:'A ministry budget with budget against actual'},
+    {src:'shots/sheets-2.jpg', cap:'Church templates for budgets, attendance and giving'},
+    {src:'shots/sheets-3.jpg', cap:'Attendance by service, with a four-week average'}
   ]
 };
 
@@ -151,6 +156,7 @@ const moreBtn = a => `<button class="btn-more" data-act="more" data-id="${a.id}"
 
 function progressBtn(a){
   const t = a.task, what = t.kind === 'install' ? 'install' : 'update';
+  if (t.real) return `<span class="pbtn" role="img" data-k="p-${a.id}" aria-label="${t.kind === 'install' ? 'Installing' : 'Updating'} ${a.name}"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="pg-track" cx="22" cy="22" r="19.5"/><circle class="pg-fill" data-ring="${a.id}" cx="22" cy="22" r="19.5" pathLength="100" stroke-dasharray="${t.p} 100" transform="rotate(-90 22 22)"/></svg></span>`;
   const glyph = t.paused
     ? '<path class="pg-glyph" d="M18.5 15.5v13l10.5-6.5z"/>'
     : '<rect class="pg-glyph" x="16.5" y="15.5" width="4" height="13" rx="1.2"/><rect class="pg-glyph" x="23.5" y="15.5" width="4" height="13" rx="1.2"/>';
@@ -252,6 +258,7 @@ function detailAction(a){
   const k = `dp-${a.id}`;
   if (a.task) {
     const what = a.task.kind === 'install' ? 'install' : 'update';
+    if (a.task.real) return `<span class="btn btn-prog" role="img" data-k="${k}" aria-label="${a.task.kind === 'install' ? 'Installing' : 'Updating'} ${a.name}"><span class="bp-fill" data-bar="${a.id}" style="width:${a.task.p}%"></span><span class="bp-t" data-ptext="${a.id}">${ptext(a)}</span></span>`;
     return `<button class="btn btn-prog${a.task.paused ? ' is-paused' : ''}" data-act="pause" data-id="${a.id}" data-k="${k}" aria-label="${a.task.paused ? 'Resume' : 'Pause'} ${a.name} ${what}"><span class="bp-fill" data-bar="${a.id}" style="width:${a.task.p}%"></span>${a.task.paused ? UI.play : UI.pause}<span class="bp-t" data-ptext="${a.id}">${ptext(a)}</span></button>`;
   }
   if (hasUpdate(a)) return `<button class="btn btn-update" data-act="update" data-id="${a.id}" data-k="${k}">Update to ${a.latest}</button>`;
@@ -379,9 +386,9 @@ function paint(a){
 
 /* Toast */
 let toastTimer;
-function toast(msg){
+function toast(msg, bad){
   const el = $('#toast');
-  el.innerHTML = `${UI.check}<span>${esc(msg)}</span>`;
+  el.innerHTML = `${bad ? UI.x : UI.check}<span>${esc(msg)}</span>`;
   el.hidden = true; void el.offsetWidth; el.hidden = false;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { el.hidden = true; }, 3400);
@@ -416,6 +423,7 @@ function closePop(refocus){
 function moreMenu(a, inDetail){
   if (a.task) {
     const what = a.task.kind === 'install' ? 'install' : 'update';
+    if (a.task.real) return `<button role="menuitem" class="danger" data-act="cancel" data-id="${a.id}">${UI.x}Cancel ${what}</button>`;
     return `<button role="menuitem" data-act="pause" data-id="${a.id}">${a.task.paused ? UI.play + 'Resume' : UI.pause + 'Pause'}</button><hr><button role="menuitem" class="danger" data-act="cancel" data-id="${a.id}">${UI.x}Cancel ${what}</button>`;
   }
   const ok = !!a.ver && !a.task;
@@ -515,6 +523,43 @@ function onUpdateState(s){
   if (was === 'downloading' && lu.status === 'ready' && lost) $('#pillBtn').focus({preventScroll:true});
 }
 
+/* Real installs (launcher 1.0.6 and later): apps in the hosted app list install, open, update and
+   remove for real through the main process (src/apps.js). Other apps stay demo-only. */
+const realApps = bridge && bridge.apps;
+function applyReal(st){
+  let changed = false;
+  for (const [id, r] of Object.entries(st || {})) {
+    const a = app(id);
+    if (!a || !r.available) continue;
+    if (!a.real) { a.real = true; a.running = false; changed = true; }
+    const before = [a.ver, a.latest, a.size, a.rel, a.task && a.task.kind].join('|');
+    a.ver = r.installed;
+    a.latest = r.version;
+    if (r.released) a.rel = r.released;
+    if (r.size) a.size = Math.max(1, Math.round(r.size / 1e6));
+    a.task = r.task ? {kind: r.task.kind, p: r.task.percent, paused: false, real: true} : null;
+    if ([a.ver, a.latest, a.size, a.rel, a.task && a.task.kind].join('|') !== before) changed = true;
+  }
+  if (changed) render();
+  else APPS.forEach(a => { if (a.real && a.task) paint(a); });
+}
+async function realAct(a, act){
+  if (act === 'install' || act === 'update') {
+    const r = await realApps.install(a.id);
+    if (r.ok) toast(r.kind === 'update' ? `${a.name} updated to ${r.version}` : `${a.name} ${r.version} installed`);
+    else if (!r.canceled) toast(r.error, true);
+  } else if (act === 'open') {
+    const r = await realApps.open(a.id);
+    toast(r.ok ? `Opening ${a.name}` : r.error, !r.ok);
+  } else if (act === 'remove') {
+    const r = await realApps.remove(a.id);
+    toast(r.ok ? `${a.name} moved to the Trash` : r.error, !r.ok);
+  } else if (act === 'cancel') {
+    realApps.cancel(a.id);
+    toast(`${a.name} download canceled`);
+  }
+}
+
 /* Clicks */
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
@@ -525,6 +570,8 @@ document.addEventListener('click', e => {
   const inPop = !!b.closest('#pop'), inDlg = !!b.closest('#dlg');
   if (inPop && b.dataset.act !== 'notes') closePop(true);
   if (inDlg) closeDlg();
+  const REAL_ACTS = {install:'install', update:'update', open:'open', remove:'remove', cancel:'cancel', tpl:'open'};
+  if (a && a.real && REAL_ACTS[b.dataset.act]) { realAct(a, REAL_ACTS[b.dataset.act]); return; }
   switch (b.dataset.act) {
     case 'section':
       S.section = v;
@@ -537,7 +584,7 @@ document.addEventListener('click', e => {
     case 'clear-search': $('#q').value = ''; S.q = ''; render(); $('#q').focus(); break;
     case 'updateall': {
       const xs = APPS.filter(x => hasUpdate(x) && !x.task);
-      xs.forEach(x => startTask(x, 'update'));
+      xs.forEach(x => x.real ? realAct(x, 'update') : startTask(x, 'update'));
       if (xs.length) toast(`Updating ${xs.map(x => x.name).join(' and ')}`);
       render(); break;
     }
@@ -628,7 +675,7 @@ setInterval(() => {
   let changed = false;
   for (const a of APPS) {
     const t = a.task;
-    if (!t || t.paused) continue;
+    if (!t || t.paused || t.real) continue;
     t.p = Math.min(100, t.p + t.rate);
     if (t.p >= 100) { finish(a); changed = true; } else paint(a);
   }
@@ -651,6 +698,7 @@ if (bridge) {
   bridge.onUpdateState(onUpdateState);
   bridge.updateState().then(onUpdateState);
   if (bridge.getChannel) bridge.getChannel().then(c => { channel = c; });
+  if (realApps) { realApps.onState(applyReal); realApps.state().then(applyReal); }
   bridge.version().then(v => {
     launcherVersion = v;
     paintChannel();
