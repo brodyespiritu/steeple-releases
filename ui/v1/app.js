@@ -9,6 +9,7 @@ const ICONS = {
   sound:'<path d="M5 10v4M9.3 6v12M13.7 8.5v7M18 10.5v3"/>',
   paper:'<path d="M8 2.5h5.6l5.4 5.4V17.5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-11a4 4 0 0 1 4-4z"/><path d="M13.6 2.5v3.4a2 2 0 0 0 2 2H19M8.5 12.5h7M8.5 16.5h4.5"/>',
   sheets:'<rect x="3" y="3.5" width="18" height="17" rx="4"/><path d="M3 10h18M3 14.5h18M10 3.5v17"/>',
+  drop:'<path d="M2.5 8.5a4 4 0 0 1 4-4h3.3l2.2 2.5h5.5a4 4 0 0 1 4 4v6.5a4 4 0 0 1-4 4h-11a4 4 0 0 1-4-4z"/><path d="M12 10.8v5.4M9.6 13.8 12 16.2l2.4-2.4"/>',
   lights:'<path d="M12 2.5a6.5 6.5 0 0 0-3.9 11.7c.6.5 1 1.2 1 2v.8h5.8v-.8c0-.8.4-1.5 1-2A6.5 6.5 0 0 0 12 2.5z"/><path d="M10 20.8h4"/>',
   checkin:'<rect x="3.5" y="3" width="17" height="18" rx="4"/><circle cx="12" cy="10" r="2.7"/><path d="M7.8 17a4.2 4.2 0 0 1 8.4 0"/>',
   sites:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3z"/>',
@@ -23,10 +24,6 @@ function ico(id, size, progress){
     <g class="g" transform="translate(14 12) scale(1.5)">${ICONS[id]}</g>
     ${progress != null ? `<path class="ov" d="${SQ}"/><circle class="ring-bg" cx="32" cy="30" r="11"/><circle class="ring" data-ring="${id}" cx="32" cy="30" r="11" pathLength="100" stroke-dasharray="${progress} 100" transform="rotate(-90 32 30)"/>` : ''}
   </svg>`;
-}
-function icoO(id, size, dashed){
-  return `<svg class="ico ico-o${dashed ? ' dash' : ''}" viewBox="0 0 64 64" style="--c:var(--a-${id});--s:${size}px" aria-hidden="true">
-    <path class="face" d="${SQ}"/><g class="g" transform="translate(14 12) scale(1.5)">${ICONS[id]}</g></svg>`;
 }
 const sv = d => `<svg class="ui" viewBox="0 0 16 16" aria-hidden="true">${d}</svg>`;
 const UI = {
@@ -61,7 +58,8 @@ const APPS = [
   {desc:"Turn sermons into short clips for social media, with captions added for you.",id:'video',name:'Pillar Video',cat:'Video editing'},
   {desc:"Record, clean up and publish your sermon as a podcast episode.",id:'sound',name:'Pillar Sound',cat:'Audio & podcasts'},
   {desc:"Write bulletins, sermon notes and letters with print-ready layouts.",id:'paper',name:'Pillar Paper',cat:'Documents'},
-  {desc:"Track budgets, attendance and giving with ministry templates built in.",id:'sheets',name:'Pillar Sheets',cat:'Spreadsheets'}
+  {desc:"Track budgets, attendance and giving with ministry templates built in.",id:'sheets',name:'Pillar Sheets',cat:'Spreadsheets'},
+  {desc:"Share sermon slides, event photos and service videos with your team, synced to every Mac.",id:'drop',name:'Pillar Drop',cat:'File sharing'}
 ].map(a => ({...a, ver:null, latest:null, size:null, rel:null, platforms:'', avail:false, task:null}));
 const COMING = [
   {desc:"Lighting cues that follow the service automatically.",id:'lights',name:'Pillar Lights',cat:'Lighting',when:'Spring'},
@@ -91,7 +89,9 @@ const INFO = {
   paper:{about:"Write the weekly bulletin, sermon notes and letters to your congregation with layouts that print cleanly on any office printer. Word files open and save, so staff keep sharing documents the way they do now.",
     features:[["Bulletin layouts","Weekly bulletins with the order of worship, the week ahead and giving already laid out."],["Sermon note sheets","Note sheets with the passage, a three-point outline, discussion questions and space to write."],["Opens Word documents","Open and save .docx files, so nothing changes for volunteers."]]},
   sheets:{about:"Track ministry budgets, weekly attendance and giving with templates made for churches. Excel files open and save, so your treasurer's spreadsheets keep working.",
-    features:[["Ministry budgets","Budget against actual for each ministry, ready for the finance meeting."],["Attendance by service","Log each service's attendance and see the trend across the year."],["Opens Excel files","Open and save the .xlsx files your treasurer already uses."]]}
+    features:[["Ministry budgets","Budget against actual for each ministry, ready for the finance meeting."],["Attendance by service","Log each service's attendance and see the trend across the year."],["Opens Excel files","Open and save the .xlsx files your treasurer already uses."]]},
+  drop:{about:"Keep every ministry's files in one place, share folders with staff and volunteers, and collect photos from families who don't have an account. Each Mac keeps a folder in step with the team's files.",
+    features:[["Shared folders for every team","Share a folder with staff or volunteers as can edit or can view, or send a link with a password and an expiry date."],["Synced to every Mac","A Pillar Drop folder on each Mac stays in step both ways, and keeps syncing from the menu bar."],["Nothing gets lost","Every change keeps the old version, and deleted files can be brought back for 30 days."]]}
 };
 // Real screenshots per app (files in src/renderer/shots). Apps without real screenshots get no gallery.
 const SHOTS = {
@@ -129,6 +129,11 @@ const SHOTS = {
     {src:'shots/video-1.jpg', cap:'A vertical sermon clip, with captions made on the Mac'},
     {src:'shots/video-2.jpg', cap:'The mixer, with the sermon cleaned of background noise'},
     {src:'shots/video-3.jpg', cap:'A vertical clip exported and checked, ready to upload'}
+  ],
+  drop:[
+    {src:'shots/drop-1.jpg', cap:'All files, with shared folders for each ministry'},
+    {src:'shots/drop-2.jpg', cap:'A sermon slide with comments from the team'},
+    {src:'shots/drop-3.jpg', cap:'The Pillar Drop folder, in step on this Mac'}
   ]
 };
 
@@ -152,12 +157,12 @@ const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','
 const fmt = d => { const [y,m,dd] = d.split('-').map(Number); return `${MON[m-1]} ${dd}, ${y}`; };
 const app = id => APPS.find(a => a.id === id);
 const hasUpdate = a => !!a.ver && a.ver !== a.latest;
-const appIcon = (a, size) => a.task ? ico(a.id, size, a.task.p) : a.ver ? ico(a.id, size, null) : icoO(a.id, size, !a.avail);
+const appIcon = (a, size) => ico(a.id, size, a.task ? a.task.p : null);
 
 const PRODUCT = 'Pillar';
 // Two-tone app name: product name in ink, app word in a deepened shade of its icon color.
 const nameHtml = x => `<span class="nm-p">${PRODUCT}</span> <span class="nm-a" style="--nc:var(--a-${x.id})">${esc(x.name.slice(PRODUCT.length + 1))}</span>`;
-const cardIcon = (a, size) => a.ver ? ico(a.id, size, null) : icoO(a.id, size, !a.avail);
+const cardIcon = (a, size) => ico(a.id, size, null);
 const DL = '<svg class="ui" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>';
 const SPACER = '<span class="more-sp" aria-hidden="true"></span>';
 
@@ -211,7 +216,7 @@ function notifyBtn(c){
 }
 function comingCard(c){
   return `<article class="card rc is-ghost" aria-labelledby="cn-${c.id}">
-    ${icoO(c.id, 88, true)}
+    ${ico(c.id, 88, null)}
     <div class="rc-txt">
       <h3 class="c-name" id="cn-${c.id}">${nameHtml(c)}</h3>
       <p class="c-meta">${c.cat}<span class="st">${c.when} 2027</span></p>
@@ -486,7 +491,7 @@ function openNotes(a){
   const n = NOTES[a.id];
   dlgReturn = popTrigger || document.activeElement;
   closePop(false);
-  dlg.innerHTML = `<div class="dlg-h">${a.ver ? ico(a.id, 52, null) : icoO(a.id, 52, false)}<div><h2 id="dlgTitle">What's new in ${a.name} ${n.v}</h2><p class="mono">${fmt(a.rel)} · ${a.size} MB</p></div><button class="dlg-x" data-act="dlg-close" aria-label="Close">${UI.x}</button></div>
+  dlg.innerHTML = `<div class="dlg-h">${ico(a.id, 52, null)}<div><h2 id="dlgTitle">What's new in ${a.name} ${n.v}</h2><p class="mono">${fmt(a.rel)} · ${a.size} MB</p></div><button class="dlg-x" data-act="dlg-close" aria-label="Close">${UI.x}</button></div>
     <ul class="notes">${n.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
     <div class="dlg-f">${hasUpdate(a) && !a.task ? `<button class="btn btn-update" data-act="update" data-id="${a.id}">Update to ${a.latest}</button>` : ''}<button class="btn btn-open" data-act="dlg-close">Close</button></div>`;
   scrim.hidden = false;

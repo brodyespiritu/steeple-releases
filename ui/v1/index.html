@@ -9,7 +9,7 @@
 /* Pillar Launcher: light product catalog. Hairlines, generous padding, one blue accent. Light mode only. */
 :root{
   --a-present:#8247F5;--a-live:#FF4F64;--a-plan:#FF9500;--a-design:#D84FF0;--a-photo:#0AAFE6;--a-video:#FF6A3D;
-  --a-sound:#12B886;--a-paper:#006BFF;--a-sheets:#1FA35A;--a-lights:#E8B500;--a-checkin:#FF5FA2;--a-sites:#5B6CFF;
+  --a-sound:#12B886;--a-paper:#006BFF;--a-sheets:#1FA35A;--a-drop:#7CC520;--a-lights:#E8B500;--a-checkin:#FF5FA2;--a-sites:#5B6CFF;
   --bg:#F4F6F9;
   --surface:#FFFFFF;
   --surface-2:#EEF1F5;
@@ -59,12 +59,6 @@ input{font:inherit;color:inherit}
 .ico .ov{fill:rgba(11,30,50,.48)}
 .ico .ring-bg{fill:none;stroke:rgba(255,255,255,.35);stroke-width:4}
 .ico .ring{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;transition:stroke-dasharray .1s linear}
-/* Not installed: the same squircle drawn as a blueprint outline */
-.ico.ico-o{filter:none}
-.ico.ico-o .face{fill:color-mix(in srgb,var(--c) 8%,transparent);stroke:var(--c);stroke-width:2}
-.ico.ico-o .g{fill:none;stroke:var(--c);stroke-width:2}
-.ico.ico-o.dash .face{fill:transparent;stroke:color-mix(in srgb,var(--c) 62%,var(--ink-3));stroke-dasharray:3.6 3}
-.ico.ico-o.dash .g{stroke:color-mix(in srgb,var(--c) 62%,var(--ink-3))}
 
 /* Layout */
 .app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
