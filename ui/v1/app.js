@@ -301,6 +301,7 @@ function detailMeta(a){
 function renderDetail(){
   const a = app(S.detail), info = INFO[a.id], notes = NOTES[a.id];
   const prev = neighbor(a.id, -1), next = neighbor(a.id, 1);
+  const gal = galleryHtml(a);
   const more = a.ver || a.task ? `<button class="btn-more" data-act="more" data-id="${a.id}" data-k="dm-${a.id}" aria-label="More for ${a.name}" aria-haspopup="menu" aria-expanded="false">${UI.dots}</button>` : '';
   $('#v-detail').innerHTML = `<div class="dt" style="--c:var(--a-${a.id})">
     <div class="dt-top">
@@ -320,8 +321,9 @@ function renderDetail(){
       </div>
       <div class="dt-act">${detailAction(a)}${more}</div>
     </div>
-    ${galleryHtml(a)}
-    <div class="dt-body">
+    <div class="dt-body${gal ? '' : ' no-gal'}">
+      ${gal}
+      <div class="dt-info">
       <div>
         <p class="dt-about">${esc(info.about)}</p>
         <h3 class="dt-h">Features</h3>
@@ -337,6 +339,7 @@ function renderDetail(){
         </dl>` : ''}
         ${!a.latest ? '<p class="rn-none">Not released yet.</p>' : notes && notes.v === a.latest ? `<ul class="rnotes">${notes.items.map(n => `<li>${UI.check}<span>${esc(n)}</span></li>`).join('')}</ul>` : '<p class="rn-none">No notes for this release.</p>'}
       </section>
+      </div>
     </div>
   </div>`;
 }
