@@ -83,6 +83,20 @@
           "size": 33476877
         }
       }
+    },
+    "mail": {
+      "name": "Pillar Mail",
+      "bundle": "Pillar Mail.app",
+      "bundleId": "church.pillar.mail",
+      "version": "0.17.0",
+      "released": "2026-12-01",
+      "builds": {
+        "arm64": {
+          "url": "https://github.com/brodyespiritu/pillar-apps/releases/download/mail-v0.17.0/Pillar-Mail-0.17.0-arm64.zip",
+          "sha512": "1DeBwvtMRhehef+I4kquufnEv8kr9QOQbWkEwCrz5DDrkF+x1IJLFkW4RQ3iZqk2WW7771NQxYKLaTqE6quKjA==",
+          "size": 28758578
+        }
+      }
     }
   }
 }
