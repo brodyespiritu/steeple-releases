@@ -199,8 +199,13 @@ function meta(a){
   else if (!a.ver && a.size) st = `<span class="st">${a.size} MB</span>`;
   return esc(a.cat) + st;
 }
+// Faint outline stickers of the app, shown behind its card on hover. [x, y, size, rotation] in a 360 × 200 frame.
+const ART = [[262, 112, 150, -12], [118, 44, 64, 10], [352, 18, 58, 14], [150, 178, 48, -8]];
+const cardArt = id => `<div class="rc-art" aria-hidden="true"><svg viewBox="0 0 360 200">${ART.map(([x, y, size, r]) =>
+  `<g transform="translate(${x} ${y}) rotate(${r}) scale(${size / 48}) translate(-32 -30)"><path class="face" d="${SQ}"/><g class="g" transform="translate(14 12) scale(1.5)">${ICONS[id]}</g></g>`).join('')}</svg></div>`;
 function card(a){
-  return `<article class="card rc${a.ver ? '' : ' is-ghost'}" aria-labelledby="cn-${a.id}">
+  return `<article class="card rc${a.ver ? '' : ' is-ghost'}" style="--c:var(--a-${a.id})" aria-labelledby="cn-${a.id}">
+    ${cardArt(a.id)}
     ${cardIcon(a, 88)}
     <div class="rc-txt">
       <h3 class="c-name" id="cn-${a.id}"><button class="c-link" data-act="detail" data-id="${a.id}" data-k="c-${a.id}">${nameHtml(a)}</button></h3>
@@ -215,7 +220,8 @@ function notifyBtn(c){
   return `<button class="btn btn-open${on ? ' is-on' : ''}" data-act="notify" data-id="${c.id}" data-k="n-${c.id}" aria-pressed="${on}" aria-label="Notify me about ${c.name}">${on ? UI.check + 'Notifying' : UI.bell + 'Notify me'}</button>`;
 }
 function comingCard(c){
-  return `<article class="card rc is-ghost" aria-labelledby="cn-${c.id}">
+  return `<article class="card rc is-ghost" style="--c:var(--a-${c.id})" aria-labelledby="cn-${c.id}">
+    ${cardArt(c.id)}
     ${ico(c.id, 88, null)}
     <div class="rc-txt">
       <h3 class="c-name" id="cn-${c.id}">${nameHtml(c)}</h3>
