@@ -199,10 +199,67 @@ function meta(a){
   else if (!a.ver && a.size) st = `<span class="st">${a.size} MB</span>`;
   return esc(a.cat) + st;
 }
-// Faint outline stickers of the app, shown behind its card on hover. [x, y, size, rotation] in a 360 × 200 frame.
+// Hover design behind each app card: elements from inside the app, drawn in its colour on a 360 × 200 frame
+// at the card's right edge. Classes: l = line, f = faint fill, s = stronger fill, k = solid.
+const bars = (x0, cy, step, hs, w) => hs.map((h, i) => `M${x0 + i * step} ${cy - h / 2}V${cy + h / 2}`).join('');
+const CARD_ART = {
+  present: `<rect class="f" x="150" y="26" width="180" height="102" rx="10"/><path class="l" d="M190 64h100M205 80h70M198 96h84"/>
+    <rect class="f" x="150" y="140" width="52" height="30" rx="5"/><rect class="l" x="210" y="140" width="52" height="30" rx="5"/><rect class="l" x="270" y="140" width="52" height="30" rx="5"/>
+    <rect class="l" x="44" y="58" width="78" height="50" rx="7"/><path class="l" d="M54 74h40M54 86h26M83 108v12M70 120h26"/><circle class="s" cx="108" cy="76" r="7"/>`,
+  live: `<rect class="f" x="140" y="24" width="190" height="108" rx="10"/><rect class="s" x="154" y="98" width="104" height="22" rx="5"/><path class="l" d="M162 109h60"/>
+    <circle class="k" cx="300" cy="40" r="4.5"/><path class="l" d="M310 40h12M156 36v12h12M314 120v-12h-12"/>
+    <rect class="l" x="46" y="40" width="40" height="24" rx="4"/><rect class="l" x="92" y="40" width="40" height="24" rx="4"/><rect class="l" x="46" y="70" width="40" height="24" rx="4"/><rect class="f" x="92" y="70" width="40" height="24" rx="4"/>
+    <rect class="f" x="150" y="146" width="44" height="26" rx="7"/><rect class="l" x="202" y="146" width="44" height="26" rx="7"/><rect class="l" x="254" y="146" width="44" height="26" rx="7"/>`,
+  plan: `<rect class="f" x="40" y="40" width="112" height="104" rx="10"/><path class="l" d="M40 64h112M66 30v18M126 30v18"/>
+    ${[0, 1, 2, 3].map(c => [0, 1, 2].map(r => `<circle class="k" cx="${60 + c * 24}" cy="${84 + r * 20}" r="2.6"/>`).join('')).join('')}
+    ${[0, 1, 2, 3].map(r => `<rect class="${r === 1 ? 'f' : 'l'}" x="172" y="${34 + r * 30}" width="160" height="22" rx="6"/><path class="l" d="M180 ${45 + r * 30}h18M208 ${45 + r * 30}h${[70, 92, 56, 80][r]}"/>`).join('')}`,
+  design: `<rect class="f" x="132" y="28" width="150" height="112" rx="8"/><circle class="l" cx="180" cy="76" r="24"/><path class="s" d="M214 116 246 62l32 54z"/>
+    <path class="l" d="M52 156c40-60 80 20 120-30M52 156l26-40M172 126l24-22"/><circle class="f" cx="52" cy="156" r="4"/><circle class="f" cx="172" cy="126" r="4"/>
+    <rect class="f" x="74" y="112" width="8" height="8" rx="2"/><rect class="f" x="192" y="100" width="8" height="8" rx="2"/>
+    <circle class="f" cx="310" cy="44" r="9"/><circle class="s" cx="310" cy="70" r="9"/><circle class="k" cx="310" cy="96" r="9"/><circle class="l" cx="310" cy="122" r="9"/>`,
+  photo: `<rect class="f" x="150" y="28" width="132" height="92" rx="8"/><path class="l" d="M158 110l30-32 20 20 14-14 36 30"/><circle class="l" cx="256" cy="52" r="8"/>
+    <rect class="s" x="150" y="132" width="40" height="28" rx="5"/><rect class="l" x="196" y="132" width="40" height="28" rx="5"/><rect class="l" x="242" y="132" width="40" height="28" rx="5"/>
+    <path class="l" d="M40 52h90M40 82h90M40 112h90"/><circle class="f" cx="72" cy="52" r="6"/><circle class="f" cx="106" cy="82" r="6"/><circle class="f" cx="60" cy="112" r="6"/>
+    <path class="f" d="M294 122l6-22 6 10 6-34 6 20 6-12 6 38z"/>`,
+  video: `<rect class="f" x="270" y="18" width="58" height="98" rx="8"/><path class="l" d="M280 88h38M286 98h26"/>
+    <rect class="f" x="40" y="126" width="92" height="18" rx="4"/><rect class="s" x="136" y="126" width="118" height="18" rx="4"/><rect class="f" x="258" y="126" width="70" height="18" rx="4"/>
+    <rect class="l" x="40" y="150" width="214" height="20" rx="4"/><path class="l" d="${bars(48, 160, 7, [4, 10, 6, 14, 8, 12, 5, 9, 14, 7, 11, 4, 8, 13, 6, 10, 5, 12, 9, 6, 11, 7, 4, 9, 12, 6, 8, 5, 10], 1)}"/>
+    <path class="l" d="M168 112v66"/><path class="k" d="M161 106h14l-7 8z"/>
+    <rect class="l" x="40" y="40" width="96" height="62" rx="7"/><path class="l" d="M80 60l18 11-18 11z"/>`,
+  sound: `<path class="l" d="${bars(40, 92, 10, [10, 22, 34, 18, 46, 28, 60, 40, 24, 52, 70, 36, 20, 44, 58, 30, 16, 38, 26, 12, 8, 18], 1)}"/>
+    <rect class="f" x="290" y="30" width="30" height="50" rx="15"/><path class="l" d="M280 64a25 25 0 0 0 50 0M305 89v18M293 107h24"/>
+    <rect class="l" x="40" y="138" width="200" height="32" rx="9"/><circle class="s" cx="58" cy="154" r="9"/><path class="l" d="M76 154h120"/>`,
+  paper: `<rect class="l" x="232" y="38" width="104" height="134" rx="8"/>
+    <rect class="f" x="150" y="22" width="112" height="144" rx="8"/><path class="l" d="M166 44h60" style="stroke-width:3.4"/><path class="l" d="M166 60h80M166 70h72M166 80h80M166 90h56"/>
+    <rect class="s" x="166" y="102" width="80" height="34" rx="4"/><path class="l" d="M166 148h80M166 156h50"/>
+    <path class="l" d="M50 60h70M50 76h54M50 92h66"/><path class="l" d="M128 54v44" style="stroke-width:2.2"/>`,
+  sheets: `<rect class="f" x="130" y="26" width="196" height="124" rx="8"/><path class="l" d="M130 52h196M130 76h196M130 100h196M130 124h196M168 26v124M220 26v124M272 26v124"/>
+    <rect class="s" x="220" y="76" width="52" height="24"/>
+    <path class="l" d="M42 150h80"/><rect class="f" x="48" y="112" width="14" height="38" rx="2"/><rect class="f" x="68" y="92" width="14" height="58" rx="2"/><rect class="s" x="88" y="102" width="14" height="48" rx="2"/><rect class="f" x="108" y="74" width="14" height="76" rx="2"/>
+    <rect class="l" x="130" y="160" width="196" height="16" rx="5"/><path class="l" d="M140 168h14M164 168h90"/>`,
+  drop: `<path class="f" d="M150 50a8 8 0 0 1 8-8h26l8 9h44a8 8 0 0 1 8 8v52a8 8 0 0 1-8 8h-78a8 8 0 0 1-8-8z"/><path class="l" d="M194 72v24M184 88l10 10 10-10"/>
+    <path class="l" d="M252 96a6 6 0 0 1 6-6h18l6 7h30a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6h-54a6 6 0 0 1-6-6z"/>
+    <path class="l" d="M60 54a6 6 0 0 1 6-6h34l16 16v66a6 6 0 0 1-6 6H66a6 6 0 0 1-6-6zM100 48v16h16M72 84h32M72 96h32M72 108h20"/>
+    <path class="l" d="M288 36a16 16 0 0 1 28-6M318 22v9h-9M316 52a16 16 0 0 1-28 6M286 66v-9h9"/>
+    <rect class="l" x="150" y="146" width="120" height="9" rx="4.5"/><rect class="s" x="150" y="146" width="72" height="9" rx="4.5"/>`,
+  lights: `<path class="f" d="M143 36 108 176h70zM213 36l-24 140h48zM283 36l-14 140h70z"/>
+    <rect class="s" x="130" y="20" width="26" height="16" rx="4"/><rect class="s" x="200" y="20" width="26" height="16" rx="4"/><rect class="s" x="270" y="20" width="26" height="16" rx="4"/>
+    <path class="l" d="M46 56v100M72 56v100M98 56v100"/><rect class="f" x="38" y="104" width="16" height="10" rx="3"/><rect class="f" x="64" y="76" width="16" height="10" rx="3"/><rect class="f" x="90" y="124" width="16" height="10" rx="3"/>`,
+  checkin: `<rect class="f" x="150" y="40" width="144" height="94" rx="10"/><path class="l" d="M150 62h144M222 40V20M210 20h24"/><circle class="l" cx="182" cy="96" r="16"/><path class="l" d="M208 88h64M208 102h44"/>
+    <rect class="l" x="56" y="48" width="24" height="24" rx="3"/><rect class="l" x="98" y="48" width="24" height="24" rx="3"/><rect class="l" x="56" y="90" width="24" height="24" rx="3"/>
+    <rect class="k" x="63" y="55" width="10" height="10" rx="1"/><rect class="k" x="105" y="55" width="10" height="10" rx="1"/><rect class="k" x="63" y="97" width="10" height="10" rx="1"/>
+    <rect class="k" x="98" y="92" width="6" height="6"/><rect class="k" x="110" y="100" width="6" height="6"/><rect class="k" x="98" y="108" width="6" height="6"/><rect class="k" x="116" y="90" width="6" height="6"/>
+    <rect class="l" x="160" y="150" width="124" height="22" rx="6"/>`,
+  sites: `<rect class="f" x="120" y="24" width="212" height="146" rx="10"/><path class="l" d="M120 46h212"/><circle class="k" cx="134" cy="35" r="3"/><circle class="k" cx="146" cy="35" r="3"/><circle class="k" cx="158" cy="35" r="3"/><rect class="l" x="174" y="30" width="120" height="10" rx="5"/>
+    <rect class="s" x="134" y="58" width="184" height="48" rx="6"/><path class="k" d="M220 72l14 10-14 10z"/>
+    <rect class="l" x="134" y="116" width="56" height="42" rx="6"/><rect class="l" x="198" y="116" width="56" height="42" rx="6"/><rect class="l" x="262" y="116" width="56" height="42" rx="6"/>
+    <path class="l" d="M44 70h56M44 86h40M44 102h48"/>`
+};
+// Apps without their own drawing: outline stickers of the icon. [x, y, size, rotation]
 const ART = [[262, 112, 150, -12], [118, 44, 64, 10], [352, 18, 58, 14], [150, 178, 48, -8]];
-const cardArt = id => `<div class="rc-art" aria-hidden="true"><svg viewBox="0 0 360 200">${ART.map(([x, y, size, r]) =>
-  `<g transform="translate(${x} ${y}) rotate(${r}) scale(${size / 48}) translate(-32 -30)"><path class="face" d="${SQ}"/><g class="g" transform="translate(14 12) scale(1.5)">${ICONS[id]}</g></g>`).join('')}</svg></div>`;
+const stickerArt = id => ART.map(([x, y, size, r]) =>
+  `<g transform="translate(${x} ${y}) rotate(${r}) scale(${size / 48}) translate(-32 -30)"><path class="face" d="${SQ}"/><g class="g" transform="translate(14 12) scale(1.5)">${ICONS[id]}</g></g>`).join('');
+const cardArt = id => `<div class="rc-art" aria-hidden="true"><svg viewBox="0 0 360 200"><g transform="rotate(-4 220 100)">${CARD_ART[id] || stickerArt(id)}</g></svg></div>`;
 function card(a){
   return `<article class="card rc${a.ver ? '' : ' is-ghost'}" style="--c:var(--a-${a.id})" aria-labelledby="cn-${a.id}">
     ${cardArt(a.id)}

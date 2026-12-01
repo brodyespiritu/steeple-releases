@@ -138,9 +138,13 @@ input{font:inherit;color:inherit}
 .card.rc:hover{box-shadow:0 6px 18px rgba(12,21,36,.06)}
 /* Hover design: a faint wash and outline stickers in the app's colour, behind the card's content. */
 .rc-art{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .25s;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 7%,transparent),transparent 60%)}
-.rc-art svg{position:absolute;right:0;top:50%;width:360px;height:200px;transform:translateY(-50%);opacity:.24}
+.rc-art svg{position:absolute;right:0;top:50%;width:360px;height:200px;transform:translateY(-50%);opacity:.3;-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}
 .rc-art .face{fill:color-mix(in srgb,var(--c) 9%,transparent);stroke:var(--c);stroke-width:1.5}
 .rc-art .g{fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rc-art .l{fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rc-art .f{fill:color-mix(in srgb,var(--c) 12%,transparent);stroke:var(--c);stroke-width:1.8;stroke-linejoin:round}
+.rc-art .s{fill:color-mix(in srgb,var(--c) 35%,transparent);stroke:var(--c);stroke-width:1.8;stroke-linejoin:round}
+.rc-art .k{fill:var(--c);stroke:none}
 .card.rc > :not(.rc-art){position:relative}
 .card.rc:hover .rc-art,.card.rc:focus-within .rc-art{opacity:1}
 .rc-txt{min-width:0}
