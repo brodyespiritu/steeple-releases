@@ -66,7 +66,10 @@ input{font:inherit;color:inherit}
 
 /* Header */
 .hd{position:sticky;top:0;z-index:20;background:var(--glass);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top, 0px)}
-.hd-in{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;grid-template-areas:"logo tabs . pill av";align-items:center;column-gap:16px;min-height:64px}
+.hd-in{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto auto;grid-template-areas:"logo tabs . pill comm av";align-items:center;column-gap:16px;min-height:64px}
+.comm{grid-area:comm;justify-self:end;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-weight:600;font-size:13px;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.comm:hover{background:var(--surface-2);border-color:var(--line-strong);color:var(--ink)}
+.comm:focus-visible{border-radius:999px}
 .logo{grid-area:logo;display:flex;align-items:center;gap:10px;margin-right:24px;font-weight:800;font-size:17px;letter-spacing:-.015em}
 .logo svg{width:30px;height:30px;display:block}
 .tabs{grid-area:tabs;align-self:stretch;display:flex}
@@ -353,7 +356,7 @@ input{font:inherit;color:inherit}
 /* Responsive */
 @media (max-width:1180px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:980px){
-  .hd-in{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"logo . pill av" "tabs tabs tabs tabs";column-gap:12px}
+  .hd-in{grid-template-columns:auto minmax(0,1fr) auto auto auto;grid-template-areas:"logo . pill comm av" "tabs tabs tabs tabs tabs";column-gap:12px}
   .logo{margin-right:0;height:58px}
   .tabs{height:44px;margin-left:-14px}
   .cat-tbl .col-inst,.cat-tbl .col-latest,.cat-tbl .col-rel{display:none}
@@ -411,7 +414,7 @@ input{font:inherit;color:inherit}
 
 /* Desktop window: the header is the title bar. Window buttons sit centered in it, so the logo starts after them. */
 .hd{-webkit-app-region:drag}
-.hd button,.hd input,.hd .pill{-webkit-app-region:no-drag}
+.hd button,.hd input,.hd a,.hd .pill{-webkit-app-region:no-drag}
 .hd .hd-in{max-width:none;padding-left:max(92px, calc((100% - 1360px) / 2 + 40px));padding-right:max(40px, calc((100% - 1360px) / 2 + 40px))}
 .pill[data-state="error"]{background:#FDECEE;border-color:#F4C2C7;color:var(--danger)}
 .pill[data-state="error"] .pill-dot{background:var(--danger);box-shadow:0 0 0 3px color-mix(in srgb,var(--danger) 20%,transparent);animation:none}
@@ -539,6 +542,7 @@ input{font:inherit;color:inherit}
         <span class="pill-bar" id="pillBar" hidden><i id="pillFill"></i></span>
         <button class="pill-b" id="pillBtn" data-act="lu" aria-label="Update Pillar Launcher">Update</button>
       </div>
+      <a class="comm" id="community" target="_blank" rel="noopener noreferrer" aria-label="Join our community (opens in your browser)"><span>Join our community</span></a>
       <button class="av" data-act="account" aria-label="Maria Okafor, account" aria-haspopup="menu" aria-expanded="false">MO</button>
     </div>
   </header>

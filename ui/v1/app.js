@@ -42,6 +42,7 @@ const UI = {
   up: sv('<path d="M8 12.5v-9M4.5 7 8 3.5 11.5 7"/>'),
   down: sv('<path d="M8 3.5v9M4.5 9 8 12.5 11.5 9"/>'),
   updown: sv('<path d="M5.5 6 8 3.5 10.5 6M5.5 10 8 12.5 10.5 10"/>'),
+  people: sv('<circle cx="6" cy="5.5" r="2.25"/><path d="M2 13c0-2.2 1.8-4 4-4s4 1.8 4 4M10.6 3.6a2.25 2.25 0 1 1 0 4.1M11.8 9.3c1.3.5 2.2 1.8 2.2 3.7"/>'),
   left: sv('<path d="M10 3.5 5.5 8l4.5 4.5"/>'),
   right: sv('<path d="M6 3.5 10.5 8 6 12.5"/>'),
   gear: sv('<circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.7M8 12.5v1.7M1.8 8h1.7M12.5 8h1.7M3.6 3.6l1.2 1.2M11.2 11.2l1.2 1.2M3.6 12.4l1.2-1.2M11.2 4.8l1.2-1.2"/>')
@@ -787,6 +788,15 @@ window.addEventListener('scroll', () => closePop(false), {passive:true});
 
 
 /* Background: faint outline stickers of the suite's app icons, scattered behind everything */
+// The Pillar community page (questions, ideas and designs). One place to change it, e.g. for a custom domain.
+// Opens in the person's default browser: the launcher hands https links with target="_blank" to the system.
+const COMMUNITY_URL = 'https://pillar-wiki.broesp13.workers.dev/community/';
+(function communityLink(){
+  const a = $('#community');
+  a.href = COMMUNITY_URL;
+  a.insertAdjacentHTML('afterbegin', UI.people);
+})();
+
 (function drawBackground(){
   // [app, center x, center y, size, rotation] in a 1440 × 900 frame that covers the window
   const S_ = [['present',300,150,130,-12],['photo',760,92,90,10],['design',1130,175,150,8],['checkin',1430,70,96,-6],
