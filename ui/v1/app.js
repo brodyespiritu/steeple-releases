@@ -4,6 +4,7 @@ const ICONS = {
   live:'<rect x="2" y="6" width="13.5" height="12" rx="4"/><path d="M15.5 10.4l3.9-2.5c.9-.6 2.1.1 2.1 1.2v5.8c0 1.1-1.2 1.8-2.1 1.2l-3.9-2.5z"/>',
   plan:'<rect x="3" y="4.5" width="18" height="16.5" rx="4"/><path d="M8 2.5v4M16 2.5v4M3 10.5h18M8 15.5h.01M12 15.5h.01M16 15.5h.01"/>',
   design:'<path d="M12 2.8 18.6 13 12 19 5.4 13z"/><path d="M12 19v2.7M12 9.5v3.4"/>',
+  fig:'<path d="M3 16C6.5 4 12 4 12 12S17.5 20 21 8" fill="none"/><rect x="0.6" y="13.6" width="4.8" height="4.8" rx="1.2"/><rect x="18.6" y="5.6" width="4.8" height="4.8" rx="1.2"/>',
   photo:'<rect x="2.5" y="4" width="19" height="16" rx="4"/><path d="m3 16.8 5-5 4.2 4.2 2.6-2.6 4.6 4.6M16.2 8.6h.01"/>',
   video:'<rect x="2.5" y="5" width="19" height="15.5" rx="4"/><path d="M2.5 10.2h19M8.6 5l2.4 5.2M14.4 5l2.4 5.2"/>',
   sound:'<path d="M5 10v4M9.3 6v12M13.7 8.5v7M18 10.5v3"/>',
@@ -56,6 +57,7 @@ const APPS = [
   {desc:"Switch cameras, add lower thirds and stream to YouTube and Facebook at once.",id:'live',name:'Pillar Live',cat:'Streaming'},
   {desc:"Build the order of service and schedule volunteers for every Sunday.",id:'plan',name:'Pillar Plan',cat:'Service planning'},
   {desc:"Sermon series art, slides and social posts from church-ready templates.",id:'design',name:'Pillar Design',cat:'Graphics'},
+  {desc:"Design your church website and app screens, then click through them as a prototype.",id:'fig',name:'Pillar Fig',cat:'Interface design'},
   {desc:"Organize, edit and export event photos with presets made for sanctuary light.",id:'photo',name:'Pillar Photo',cat:'Photo editing'},
   {desc:"Turn sermons into short clips for social media, with captions added for you.",id:'video',name:'Pillar Video',cat:'Video editing'},
   {desc:"Record, clean up and publish your sermon as a podcast episode.",id:'sound',name:'Pillar Sound',cat:'Audio & podcasts'},
@@ -83,6 +85,8 @@ const INFO = {
     features:[["Service order with timings","Drag items into order and see when each one starts and how long the service runs."],["Volunteer scheduling","Send requests to each team, see who accepted and find a sub when someone can't make it."],["Cues for Present and Live","Songs, scripture and lower thirds flow into slides and the stream on their own."]]},
   design:{about:"Make sermon series art, slide backgrounds, bulletin covers and social posts sized for every platform. Canva designs import as PDF, so nothing has to be rebuilt.",
     features:[["Templates for the church year","Series art for Advent, Lent and Easter, plus announcements and event promos."],["One design, every size","Resize a series graphic for slides, Instagram, YouTube and the bulletin in one click."],["Your church's brand kit","Your logo, colors and fonts are ready in every new design."]]},
+  fig:{about:"Design your church's website, app screens and sign-up pages with frames, auto layout and components, then click through them as a prototype before anything is built. Sharing on your local network works today; online sharing needs a server of your own.",
+    features:[["Church templates","A church website, app screens for sermon notes, events and giving, and an event sign-up page, ready to make your own."],["Every size in one right-click","Social posts, flyers, bulletins, posters and banners, drawn to scale and easy to search."],["Click through before you build","Link screens together and present them, so your team can try the flow first."]]},
   photo:{about:"Bring in photos from Sunday services, baptisms and events, fix tricky sanctuary lighting in one click, and export them sized for slides, print and the web. Lightroom Classic catalogs import with ratings, keywords and collections, and photos stay where they are.",
     features:[["Sanctuary lighting presets","Correct warm stage lights and dim rooms so faces look natural, with presets for baptisms and church events too."],["Albums for every event","Gather each service's photos into an album, then rate and pick the best ones."],["Sizes for every use","Export for worship slides, the projector, the bulletin, the website or an email to families in one click."]]},
   video:{about:"Turn the service recording into short clips sized for Instagram, TikTok and YouTube Shorts, or a full edit for the screens. Captions are made on your Mac, so sermon audio never goes online.",
@@ -109,6 +113,11 @@ const SHOTS = {
     {src:'shots/paper-1.jpg', cap:'A Sunday bulletin from the built-in church templates'},
     {src:'shots/paper-2.jpg', cap:'Sermon notes with scripture, the big idea and an outline'},
     {src:'shots/paper-3.jpg', cap:'Church templates: bulletins, sermon notes, letters and minutes'}
+  ],
+  fig:[
+    {src:'shots/fig-1.jpg', cap:'The church website template in the editor'},
+    {src:'shots/fig-2.jpg', cap:'Church app screens linked into a prototype'},
+    {src:'shots/fig-3.jpg', cap:'Every size in one right-click, drawn to scale'}
   ],
   design:[
     {src:'shots/design-1.jpg', cap:'The Advent series graphic in the editor'},
@@ -223,6 +232,10 @@ const CARD_ART = {
   plan: `<rect class="f" x="40" y="40" width="112" height="104" rx="10"/><path class="l" d="M40 64h112M66 30v18M126 30v18"/>
     ${[0, 1, 2, 3].map(c => [0, 1, 2].map(r => `<circle class="k" cx="${60 + c * 24}" cy="${84 + r * 20}" r="2.6"/>`).join('')).join('')}
     ${[0, 1, 2, 3].map(r => `<rect class="${r === 1 ? 'f' : 'l'}" x="172" y="${34 + r * 30}" width="160" height="22" rx="6"/><path class="l" d="M180 ${45 + r * 30}h18M208 ${45 + r * 30}h${[70, 92, 56, 80][r]}"/>`).join('')}`,
+  fig: `<rect class="f" x="136" y="30" width="60" height="118" rx="9"/><path class="l" d="M146 46h40M146 58h28"/><rect class="l" x="146" y="70" width="40" height="30" rx="4"/><rect class="s" x="146" y="128" width="40" height="10" rx="5"/>
+    <rect class="l" x="224" y="30" width="112" height="84" rx="8"/><path class="l" d="M224 46h112"/><rect class="f" x="236" y="56" width="56" height="10" rx="3"/><path class="l" d="M236 76h80M236 86h64"/><rect class="s" x="236" y="96" width="36" height="10" rx="5"/>
+    <path class="l" d="M196 70c14 0 14-24 28-24"/><path class="k" d="M220 42l6 4-6 4z"/>
+    <path class="l" d="M48 150C62 110 84 110 84 132S106 154 120 114"/><rect class="k" x="42" y="144" width="12" height="12" rx="3"/><rect class="k" x="114" y="108" width="12" height="12" rx="3"/>`,
   design: `<rect class="f" x="132" y="28" width="150" height="112" rx="8"/><circle class="l" cx="180" cy="76" r="24"/><path class="s" d="M214 116 246 62l32 54z"/>
     <path class="l" d="M52 156c40-60 80 20 120-30M52 156l26-40M172 126l24-22"/><circle class="f" cx="52" cy="156" r="4"/><circle class="f" cx="172" cy="126" r="4"/>
     <rect class="f" x="74" y="112" width="8" height="8" rx="2"/><rect class="f" x="192" y="100" width="8" height="8" rx="2"/>
@@ -275,6 +288,7 @@ const CARD_ACCENT = {
   live: '<circle class="a-k a-pulse" cx="300" cy="40" r="4.5"/>',
   plan: '<circle class="a-k a-pulse" cx="318" cy="75" r="4.5"/>',
   design: '<path class="a a-draw" pathLength="100" d="M214 116 246 62l32 54z"/>',
+  fig: '<path class="a a-draw" pathLength="100" d="M48 150C62 110 84 110 84 132S106 154 120 114"/>',
   photo: '<rect class="a a-x" style="--dx:92px" x="150" y="132" width="40" height="28" rx="5"/>',
   video: '<g class="a-x" style="--dx:110px"><path class="a" d="M168 112v66"/><path class="a-k" d="M161 106h14l-7 8z"/></g>',
   sound: `<path class="a a-bars" d="${bars(160, 92, 10, [20, 44, 58, 30, 16, 38, 26, 12, 8])}"/>`,

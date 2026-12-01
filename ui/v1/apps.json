@@ -97,6 +97,20 @@
           "size": 28758578
         }
       }
+    },
+    "fig": {
+      "name": "Pillar Fig",
+      "bundle": "Pillar Fig.app",
+      "bundleId": "church.pillar.fig",
+      "version": "0.19.0",
+      "released": "2026-12-01",
+      "builds": {
+        "arm64": {
+          "url": "https://github.com/brodyespiritu/pillar-apps/releases/download/fig-v0.19.0/Pillar-Fig-0.19.0-arm64.zip",
+          "sha512": "mt9tjEejjqqdgSCI0DO/3w0140eJNBsoZYRTyrSjpmAyi/34hxTIX461qj4yop5WYBiaV9sNXqVUNX1kyfooFg==",
+          "size": 40739271
+        }
+      }
     }
   }
 }
