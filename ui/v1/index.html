@@ -137,14 +137,37 @@ input{font:inherit;color:inherit}
 .card.rc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:22px;padding:22px 22px 22px 24px}
 .card.rc:hover{box-shadow:0 6px 18px rgba(12,21,36,.06)}
 /* Hover design: a faint wash and outline stickers in the app's colour, behind the card's content. */
-.rc-art{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .25s;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 7%,transparent),transparent 60%)}
-.rc-art svg{position:absolute;right:0;top:50%;width:360px;height:200px;transform:translateY(-50%);opacity:.3;-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}
+.rc-art{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .25s;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 5%,transparent),transparent 60%)}
+.rc-art svg{position:absolute;right:0;top:50%;width:360px;height:200px;transform:translateY(-50%)}
+.rc-art .bgd{opacity:.16;-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}
 .rc-art .face{fill:color-mix(in srgb,var(--c) 9%,transparent);stroke:var(--c);stroke-width:1.5}
 .rc-art .g{fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .rc-art .l{fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .rc-art .f{fill:color-mix(in srgb,var(--c) 12%,transparent);stroke:var(--c);stroke-width:1.8;stroke-linejoin:round}
 .rc-art .s{fill:color-mix(in srgb,var(--c) 35%,transparent);stroke:var(--c);stroke-width:1.8;stroke-linejoin:round}
 .rc-art .k{fill:var(--c);stroke:none}
+.acc .a{fill:none;stroke:var(--c);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.acc .a-k{fill:var(--c)}
+.acc .a-f{fill:color-mix(in srgb,var(--c) 28%,transparent)}
+.acc .a-draw{stroke-dasharray:100;animation:art-draw 1.8s ease-in-out infinite alternate}
+.acc .a-pulse{transform-box:fill-box;transform-origin:center;animation:art-pulse 1.2s ease-in-out infinite}
+.acc .a-blink{animation:art-blink 1s steps(1) infinite}
+.acc .a-x{animation:art-x 2.4s ease-in-out infinite alternate}
+.acc .a-fill{transform-box:fill-box;transform-origin:left center;animation:art-fill 2.2s ease-in-out infinite}
+.acc .a-bars{transform-box:fill-box;transform-origin:center;animation:art-bars .9s ease-in-out infinite alternate}
+.acc .a-cell{animation:art-cell 3.2s steps(1) infinite}
+.acc .a-glow{animation:art-glow 1.6s ease-in-out infinite alternate}
+.rc-art .acc *{animation-play-state:paused}
+.card.rc:is(:hover,:focus-within) .acc *{animation-play-state:running}
+@keyframes art-draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes art-pulse{50%{transform:scale(1.45);opacity:.55}}
+@keyframes art-blink{50%{opacity:0}}
+@keyframes art-x{to{transform:translateX(var(--dx))}}
+@keyframes art-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes art-bars{from{transform:scaleY(.35)}}
+@keyframes art-cell{0%{transform:none}25%{transform:translate(52px,0)}50%{transform:translate(52px,24px)}75%{transform:translate(0,24px)}}
+@keyframes art-glow{from{opacity:.2}}
+@media (prefers-reduced-motion: reduce){.rc-art .acc *{animation:none}}
 .card.rc > :not(.rc-art){position:relative}
 .card.rc:hover .rc-art,.card.rc:focus-within .rc-art{opacity:1}
 .rc-txt{min-width:0}

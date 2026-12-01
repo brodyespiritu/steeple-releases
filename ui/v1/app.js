@@ -255,11 +255,28 @@ const CARD_ART = {
     <rect class="l" x="134" y="116" width="56" height="42" rx="6"/><rect class="l" x="198" y="116" width="56" height="42" rx="6"/><rect class="l" x="262" y="116" width="56" height="42" rx="6"/>
     <path class="l" d="M44 70h56M44 86h40M44 102h48"/>`
 };
+// One bold, animated element per app, drawn over its faint design in the app's full colour.
+const CARD_ACCENT = {
+  present: '<path class="a a-draw" pathLength="100" d="M190 64h100"/>',
+  live: '<circle class="a-k a-pulse" cx="300" cy="40" r="4.5"/>',
+  plan: '<circle class="a-k a-pulse" cx="318" cy="75" r="4.5"/>',
+  design: '<path class="a a-draw" pathLength="100" d="M214 116 246 62l32 54z"/>',
+  photo: '<rect class="a a-x" style="--dx:92px" x="150" y="132" width="40" height="28" rx="5"/>',
+  video: '<g class="a-x" style="--dx:110px"><path class="a" d="M168 112v66"/><path class="a-k" d="M161 106h14l-7 8z"/></g>',
+  sound: `<path class="a a-bars" d="${bars(160, 92, 10, [20, 44, 58, 30, 16, 38, 26, 12, 8])}"/>`,
+  paper: '<path class="a a-blink" d="M226 84v12"/>',
+  sheets: '<rect class="a a-cell" x="220" y="76" width="52" height="24"/>',
+  drop: '<rect class="a-k a-fill" x="150" y="146" width="120" height="9" rx="4.5"/>',
+  lights: '<path class="a-f a-glow" d="M213 36l-24 140h48z"/><rect class="a-k" x="200" y="20" width="26" height="16" rx="4"/>',
+  checkin: '<path class="a a-draw" pathLength="100" d="M258 114l8 8 16-16"/>',
+  sites: '<path class="a-k a-pulse" d="M220 72l14 10-14 10z"/>'
+};
 // Apps without their own drawing: outline stickers of the icon. [x, y, size, rotation]
 const ART = [[262, 112, 150, -12], [118, 44, 64, 10], [352, 18, 58, 14], [150, 178, 48, -8]];
 const stickerArt = id => ART.map(([x, y, size, r]) =>
   `<g transform="translate(${x} ${y}) rotate(${r}) scale(${size / 48}) translate(-32 -30)"><path class="face" d="${SQ}"/><g class="g" transform="translate(14 12) scale(1.5)">${ICONS[id]}</g></g>`).join('');
-const cardArt = id => `<div class="rc-art" aria-hidden="true"><svg viewBox="0 0 360 200"><g transform="rotate(-4 220 100)">${CARD_ART[id] || stickerArt(id)}</g></svg></div>`;
+const artSvg = (cls, inner) => `<svg class="${cls}" viewBox="0 0 360 200"><g transform="rotate(-4 220 100)">${inner}</g></svg>`;
+const cardArt = id => `<div class="rc-art" aria-hidden="true">${artSvg('bgd', CARD_ART[id] || stickerArt(id))}${CARD_ACCENT[id] ? artSvg('acc', CARD_ACCENT[id]) : ''}</div>`;
 function card(a){
   return `<article class="card rc${a.ver ? '' : ' is-ghost'}" style="--c:var(--a-${a.id})" aria-labelledby="cn-${a.id}">
     ${cardArt(a.id)}
