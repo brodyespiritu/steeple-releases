@@ -139,6 +139,12 @@ input{font:inherit;color:inherit}
 .rc-txt{min-width:0}
 .nm-p{font-weight:600}
 .nm-a{color:color-mix(in srgb,var(--nc) 82%,#000);font-weight:800}
+/* Apps not installed: black and white until the card is hovered or focused. Installing ones stay in colour. */
+.ico{transition:filter .2s}.nm-a{transition:color .2s}
+.is-ghost:not(:has(.ring)) .ico{filter:grayscale(1) drop-shadow(0 3px 6px rgba(17,19,24,.22))}
+.is-ghost:not(:has(.ring)) .nm-a{color:var(--ink)}
+.is-ghost:hover .ico,.is-ghost:focus-within .ico{filter:drop-shadow(0 3px 6px rgba(17,19,24,.22))}
+.is-ghost:hover .nm-a,.is-ghost:focus-within .nm-a{color:color-mix(in srgb,var(--nc) 82%,#000)}
 .c-meta{margin:3px 0 0;display:flex;flex-wrap:wrap;align-items:center;column-gap:7px;font-size:13px;font-weight:600;color:var(--ink-3)}
 .c-meta .st::before{content:"·";margin-right:7px;color:var(--line-strong);font-weight:700}
 .st-new,.st-busy,.st-busy .mono{color:var(--accent)}
