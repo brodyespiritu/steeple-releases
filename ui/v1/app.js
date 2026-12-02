@@ -74,7 +74,7 @@ const COMING = [
 const NOTES = {};   // release notes per app, from the app list
 const TEMPLATES = [['Worship slides','present'],['Sermon series art','design'],['Livestream lower third','live'],['Order of service','plan'],['Bulletin','paper'],['Ministry budget','sheets'],['Sanctuary presets','photo'],['Sermon clip','video']];
 const RUN = [['8:45 AM','Pre-service loop','present'],['9:00 AM','Livestream','live'],['9:02 AM','Advent candle','present'],['9:05 AM','Worship: O Come, O Come, Emmanuel','present'],['9:25 AM','Scripture: Isaiah 40:1–11','present'],['9:30 AM','Sermon: Waiting in Hope','present'],['10:05 AM','Serving teams','plan']];
-const H1 = {launcher:'Apps',templates:'Templates',services:'This Sunday'};
+const H1 = {launcher:'Apps',templates:'Templates',services:'This Sunday',fonts:'Fonts'};
 // Details view content: a longer description and three church-specific features per app.
 const INFO = {
   present:{about:"Build each Sunday's slides from your song library, scripture and announcements, then run them on the sanctuary screen and a stage display for the platform.",
@@ -502,10 +502,11 @@ function render(){
   const inDetail = S.section === 'launcher' && !!S.detail;
   $('#v-detail').hidden = !inDetail;
   $('#v-launcher').hidden = S.section !== 'launcher' || inDetail;
-  $('.head').hidden = inDetail;
+  $('.head').hidden = inDetail || (S.section === 'fonts' && !!F.open);
   if (inDetail) renderDetail();
   else if (S.section === 'launcher') renderCatalog();
   else if (S.section === 'templates') renderTemplates();
+  else if (S.section === 'fonts') renderFonts();
   else renderServices();
   if (k) { const el = document.querySelector(`[data-k="${k}"]`); if (el && el !== document.activeElement) el.focus({preventScroll:true}); }
   if (!pop.hidden && popTrigger && !document.contains(popTrigger)) {
@@ -717,14 +718,21 @@ document.addEventListener('click', e => {
     else if (a.avail) toast('Update Pillar Launcher to install apps', true);
     return;
   }
+  if (fontAct(b)) return;
   switch (b.dataset.act) {
     case 'section':
       S.section = v;
       S.detail = null;
       $$('.tab').forEach(t => t.dataset.v === v ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current'));
-      ['launcher','templates','services'].forEach(s => { $('#v-' + s).hidden = s !== v; });
+      ['launcher','templates','services','fonts'].forEach(s => { $('#v-' + s).hidden = s !== v; });
       $('#h1').textContent = H1[v];
-      $('#searchBox').hidden = v !== 'launcher';
+      $('#searchBox').hidden = v !== 'launcher' && v !== 'fonts';
+      {
+        const fontsN = F.cat && F.cat.fonts.length ? `Search ${F.cat.fonts.length.toLocaleString('en-US')} fonts` : 'Search fonts';
+        $('#q').placeholder = v === 'fonts' ? fontsN : 'Search apps';
+        $('label[for="q"]').textContent = v === 'fonts' ? fontsN : 'Search apps';
+        $('#q').value = v === 'fonts' ? F.q : S.q;
+      }
       render(); break;
     case 'clear-search': $('#q').value = ''; S.q = ''; render(); $('#q').focus(); break;
     case 'updateall': {
@@ -764,7 +772,7 @@ document.addEventListener('click', e => {
   }
 });
 
-$('#q').addEventListener('input', e => { S.q = e.target.value; render(); });
+$('#q').addEventListener('input', e => { if (S.section === 'fonts') fontSearch(e.target.value); else { S.q = e.target.value; render(); } });
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
