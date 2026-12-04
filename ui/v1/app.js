@@ -11,6 +11,7 @@ const ICONS = {
   paper:'<path d="M8 2.5h5.6l5.4 5.4V17.5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-11a4 4 0 0 1 4-4z"/><path d="M13.6 2.5v3.4a2 2 0 0 0 2 2H19M8.5 12.5h7M8.5 16.5h4.5"/>',
   sheets:'<rect x="3" y="3.5" width="18" height="17" rx="4"/><path d="M3 10h18M3 14.5h18M10 3.5v17"/>',
   mail:'<rect x="2.5" y="5" width="19" height="14.5" rx="4"/><path d="m3.6 7.6 6.9 5.1a2.5 2.5 0 0 0 3 0l6.9-5.1"/>',
+  text:'<path d="M6.5 3.5H17.5A4 4 0 0 1 21.5 7.5V13A4 4 0 0 1 17.5 17H11.5L6.5 21V17A4 4 0 0 1 2.5 13V7.5A4 4 0 0 1 6.5 3.5Z"/><path d="M7.5 8.5h9M7.5 12h5.5"/>',
   drop:'<path d="M2.5 8.5a4 4 0 0 1 4-4h3.3l2.2 2.5h5.5a4 4 0 0 1 4 4v6.5a4 4 0 0 1-4 4h-11a4 4 0 0 1-4-4z"/><path d="M12 10.8v5.4M9.6 13.8 12 16.2l2.4-2.4"/>',
   lights:'<path d="M12 2.5a6.5 6.5 0 0 0-3.9 11.7c.6.5 1 1.2 1 2v.8h5.8v-.8c0-.8.4-1.5 1-2A6.5 6.5 0 0 0 12 2.5z"/><path d="M10 20.8h4"/>',
   checkin:'<rect x="3.5" y="3" width="17" height="18" rx="4"/><circle cx="12" cy="10" r="2.7"/><path d="M7.8 17a4.2 4.2 0 0 1 8.4 0"/>',
@@ -64,6 +65,7 @@ const APPS = [
   {desc:"Write bulletins, sermon notes and letters with print-ready layouts.",id:'paper',name:'Pillar Paper',cat:'Documents'},
   {desc:"Track budgets, attendance and giving with ministry templates built in.",id:'sheets',name:'Pillar Sheets',cat:'Spreadsheets'},
   {desc:"Church office mail, the staff calendar and contacts in one app.",id:'mail',name:'Pillar Mail',cat:'Email & calendar'},
+  {desc:"Text groups, answer replies in one shared inbox and schedule reminders.",id:'text',name:'Pillar Text',cat:'Texting'},
   {desc:"Share sermon slides, event photos and service videos with your team, synced to every Mac.",id:'drop',name:'Pillar Drop',cat:'File sharing'}
 ].map(a => ({...a, ver:null, latest:null, size:null, rel:null, platforms:'', avail:false, task:null}));
 const COMING = [
@@ -99,6 +101,8 @@ const INFO = {
     features:[["Ministry budgets","Budget against actual for each ministry, ready for the finance meeting."],["Attendance by service","Log each service's attendance and see the trend across the year."],["Opens Excel files","Open and save the .xlsx files your treasurer already uses."]]},
   mail:{about:"Read and answer the church office's email, keep the staff calendar and look up contacts in one window. Works with Gmail (with an app password), iCloud and most church email hosting; Microsoft 365, Outlook.com and Google sign-in are coming.",
     features:[["One inbox for the office","Conversations, flags, rules and search for every account the office uses."],["The staff calendar","Services, meetings and rehearsals by day, week or month, with invitations."],["Everyone's details","Contacts for staff and volunteers, with their recent mail on each card."]]},
+  text:{about:"Text the whole church or one group at a time, answer replies together in a shared inbox, and schedule reminders and welcome texts that wait for quiet hours in each person's time zone. It sends through a built-in test carrier for now: real texting needs an account with a texting provider and carrier registration, and the app's checklist gathers what registration asks for.",
+    features:[["Group texts with names filled in","Text a group, a tag or everyone with each person's name filled in, and see the cost before you send."],["One inbox for the staff","Replies land in a shared inbox where conversations are assigned, answered and marked done."],["Opt-outs handled for you","STOP, START and HELP are answered automatically, every consent change is recorded, and opted-out numbers are never texted."]]},
   drop:{about:"Keep every ministry's files in one place, share folders with staff and volunteers, and collect photos from families who don't have an account. Each Mac keeps a folder in step with the team's files.",
     features:[["Shared folders for every team","Share a folder with staff or volunteers as can edit or can view, or send a link with a password and an expiry date."],["Synced to every Mac","A Pillar Drop folder on each Mac stays in step both ways, and keeps syncing from the menu bar."],["Nothing gets lost","Every change keeps the old version, and deleted files can be brought back for 30 days."]]}
 };
@@ -143,6 +147,11 @@ const SHOTS = {
     {src:'shots/video-1.jpg', cap:'A vertical sermon clip, with captions made on the Mac'},
     {src:'shots/video-2.jpg', cap:'The mixer, with the sermon cleaned of background noise'},
     {src:'shots/video-3.jpg', cap:'A vertical clip exported and checked, ready to upload'}
+  ],
+  text:[
+    {src:'shots/text-1.jpg', cap:'A prayer request answered from the shared inbox'},
+    {src:'shots/text-2.jpg', cap:'A group text to the choir, with each name filled in and the cost shown'},
+    {src:'shots/text-3.jpg', cap:'Scheduled and repeating texts for the weeks ahead'}
   ],
   mail:[
     {src:'shots/mail-1.jpg', cap:'The church office inbox, with the order of service open'},
@@ -260,6 +269,10 @@ const CARD_ART = {
     <rect class="s" x="220" y="76" width="52" height="24"/>
     <path class="l" d="M42 150h80"/><rect class="f" x="48" y="112" width="14" height="38" rx="2"/><rect class="f" x="68" y="92" width="14" height="58" rx="2"/><rect class="s" x="88" y="102" width="14" height="48" rx="2"/><rect class="f" x="108" y="74" width="14" height="76" rx="2"/>
     <rect class="l" x="130" y="160" width="196" height="16" rx="5"/><path class="l" d="M140 168h14M164 168h90"/>`,
+  text: `<circle class="l" cx="134" cy="47" r="9"/><rect class="l" x="150" y="32" width="118" height="30" rx="15"/><path class="l" d="M165 47h72"/>
+    <rect class="f" x="206" y="74" width="128" height="30" rx="15"/><path class="l" d="M221 89h86"/>
+    <circle class="l" cx="134" cy="129" r="9"/><rect class="l" x="150" y="114" width="74" height="30" rx="15"/>
+    <rect class="l" x="150" y="158" width="184" height="28" rx="14"/><path class="l" d="M166 172h52"/><circle class="k" cx="320" cy="172" r="8"/>`,
   mail: `${[0, 1, 2, 3].map(r => `<rect class="${r === 1 ? 'f' : 'l'}" x="130" y="${28 + r * 32}" width="130" height="26" rx="6"/><circle class="l" cx="143" cy="${41 + r * 32}" r="6"/><path class="l" d="M156 ${37 + r * 32}h${[70, 84, 60, 76][r]}M156 ${45 + r * 32}h${[50, 62, 44, 56][r]}"/>`).join('')}
     <rect class="f" x="272" y="40" width="64" height="46" rx="7"/><path class="l" d="M276 46l28 20 28-20"/>
     <rect class="l" x="272" y="100" width="64" height="56" rx="7"/><path class="l" d="M272 116h64"/>${[0, 1, 2].map(c => [0, 1].map(r => `<circle class="k" cx="${288 + c * 16}" cy="${130 + r * 14}" r="2.4"/>`).join('')).join('')}
@@ -295,6 +308,7 @@ const CARD_ACCENT = {
   paper: '<path class="a a-blink" d="M226 84v12"/>',
   sheets: '<rect class="a a-cell" x="220" y="76" width="52" height="24"/>',
   mail: '<path class="a a-draw" pathLength="100" d="M276 46l28 20 28-20"/>',
+  text: [172, 187, 202].map((x, i) => `<circle class="a-k a-pulse" style="animation-delay:${i * 0.18}s" cx="${x}" cy="129" r="3.5"/>`).join(''),
   drop: '<rect class="a-k a-fill" x="150" y="146" width="120" height="9" rx="4.5"/>',
   lights: '<path class="a-f a-glow" d="M213 36l-24 140h48z"/><rect class="a-k" x="200" y="20" width="26" height="16" rx="4"/>',
   checkin: '<path class="a a-draw" pathLength="100" d="M258 114l8 8 16-16"/>',

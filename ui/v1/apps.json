@@ -111,6 +111,20 @@
           "size": 40739271
         }
       }
+    },
+    "text": {
+      "name": "Pillar Text",
+      "bundle": "Pillar Text.app",
+      "bundleId": "church.pillar.text",
+      "version": "0.1.0",
+      "released": "2026-12-04",
+      "builds": {
+        "arm64": {
+          "url": "https://github.com/brodyespiritu/pillar-apps/releases/download/text-v0.1.0/Pillar-Text-0.1.0-arm64.zip",
+          "sha512": "rt8zTbplMgCnwejnQCaSCupIuLVNy33SimL5Fnfo3zZSVyCh7gSxZWkBxQPLhryJmSDmgnScj7cfYCN2keo3Cg==",
+          "size": 9214322
+        }
+      }
     }
   }
 }
