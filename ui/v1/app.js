@@ -79,8 +79,8 @@ const RUN = [['8:45 AM','Pre-service loop','present'],['9:00 AM','Livestream','l
 const H1 = {launcher:'Apps',templates:'Templates',services:'This Sunday',fonts:'Fonts'};
 // Details view content: a longer description and three church-specific features per app.
 const INFO = {
-  present:{about:"Build each Sunday's slides from your song library, scripture and announcements, then run them on the sanctuary screen and a stage display for the platform.",
-    features:[["Stage display for the band","Current and next slide, a clock, a countdown and messages from the booth."],["Song import","Bring songs in from lyrics files, including the ones you download from SongSelect, with copyright and song numbers kept for your slides."],["Image and video backgrounds","Put a still or moving background behind any slide."]]},
+  present:{about:"Lay out each Sunday's service from your song library, scripture and uploaded slides, then run it on the sanctuary screens and a stage display for the platform.",
+    features:[["Stage display for the band","Current and next slide, a clock, a countdown and messages from the booth."],["Songs from SongSelect","Sign in to SongSelect inside the app, and every song you download joins your library with its copyright and song number for the slides."],["Slides from pictures","Drop in pictures of your slides and their words show on the stage display too."]]},
   live:{about:"Switch between cameras, put a speaker's name or a verse on screen, and send the service to every platform from one window.",
     features:[["Built for volunteers","Big camera buttons and a clear preview that a first-time volunteer can run on Sunday."],["Titles and scripture on screen","Type a speaker's name or a verse and put it over any camera as a lower third."],["Stream everywhere at once","Go live on YouTube, Facebook and your church website at the same time."]]},
   plan:{about:"Lay out each service minute by minute, assign songs and readers, and schedule every team from one calendar. Planning Center data imports, so past services and team rosters come along.",
@@ -109,9 +109,9 @@ const INFO = {
 // Real screenshots per app (files in src/renderer/shots). Apps without real screenshots get no gallery.
 const SHOTS = {
   present:[
-    {src:'shots/present-1.jpg', cap:'The service playlist, with a song live on the audience screen'},
-    {src:'shots/present-2.jpg', cap:'Scripture lookup, with Isaiah 40 on screen'},
-    {src:'shots/present-3.jpg', cap:'The song editor, with sections tagged as you type'}
+    {src:'shots/present-1.jpg', cap:'The layout: the whole service in one scroll, with a countdown running'},
+    {src:'shots/present-2.jpg', cap:'Scripture lookup, with Psalm 23:1–4 ready to show'},
+    {src:'shots/present-3.jpg', cap:'The slide editor, with the song\'s credits on every slide'}
   ],
   paper:[
     {src:'shots/paper-1.jpg', cap:'A Sunday bulletin from the built-in church templates'},
