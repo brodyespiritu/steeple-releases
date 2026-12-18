@@ -32,13 +32,13 @@
       "name": "Pillar Present",
       "bundle": "Pillar Present.app",
       "bundleId": "church.pillar.present",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "released": "2026-12-18",
       "builds": {
         "arm64": {
-          "url": "https://github.com/brodyespiritu/pillar-apps/releases/download/present-v0.2.0/Pillar-Present-0.2.0-arm64.zip",
-          "sha512": "ZLLcXxCNU9tBjH4ACZf8/OBeo8tyIQ+1ExIR2hUXIzx6zbxMeOWaHn/yDRclMsG6b4Cp37XQ5cLnvtQ+NG9vdw==",
-          "size": 6280086
+          "url": "https://github.com/brodyespiritu/pillar-apps/releases/download/present-v0.2.1/Pillar-Present-0.2.1-arm64.zip",
+          "sha512": "wLm49Zm6SG+Uo2kZj2/6LROnRMrah+PUsiY9wQhWfWdsC6j3RSJiyRCD5He5yCOEBG1QS9mAWdBttosIhtSgGw==",
+          "size": 6308337
         }
       }
     },
