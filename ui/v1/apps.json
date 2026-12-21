@@ -102,13 +102,13 @@
       "name": "Pillar Fig",
       "bundle": "Pillar Fig.app",
       "bundleId": "church.pillar.fig",
-      "version": "0.22.0",
+      "version": "0.23.0",
       "released": "2026-12-21",
       "builds": {
         "arm64": {
-          "url": "https://github.com/brodyespiritu/pillar-apps/releases/download/fig-v0.22.0/Pillar-Fig-0.22.0-arm64.zip",
-          "sha512": "dvnKh9UXmWfer43ABp3y7CDwV1sHmquQO2PB2T+yjMfk6lkgp+LQ5B2o74k98USgqnlGVKaOTow2P7F3c1vgnQ==",
-          "size": 50060685
+          "url": "https://github.com/brodyespiritu/pillar-apps/releases/download/fig-v0.23.0/Pillar-Fig-0.23.0-arm64.zip",
+          "sha512": "lqPys4wR6GbwAutodBJ2ZztVyI8Ee4pibdZPn4OXS/AoQqMNRGwHB/kB8ufkW7y3cUqJUv85KAz7SXrVvrxf0Q==",
+          "size": 50119715
         }
       }
     },
