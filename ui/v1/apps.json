@@ -102,13 +102,13 @@
       "name": "Pillar Fig",
       "bundle": "Pillar Fig.app",
       "bundleId": "church.pillar.fig",
-      "version": "0.23.0",
-      "released": "2026-12-21",
+      "version": "0.24.0",
+      "released": "2026-12-22",
       "builds": {
         "arm64": {
-          "url": "https://github.com/brodyespiritu/pillar-apps/releases/download/fig-v0.23.0/Pillar-Fig-0.23.0-arm64.zip",
-          "sha512": "lqPys4wR6GbwAutodBJ2ZztVyI8Ee4pibdZPn4OXS/AoQqMNRGwHB/kB8ufkW7y3cUqJUv85KAz7SXrVvrxf0Q==",
-          "size": 50119715
+          "url": "https://github.com/brodyespiritu/pillar-apps/releases/download/fig-v0.24.0/Pillar-Fig-0.24.0-arm64.zip",
+          "sha512": "ai+eI7Ei1iJQ381worNrd2RrXtVcOcxoA1QNWpEIDS2DqLCXQq1p7zbdg0vJWxBmbeeotaapJkxraPkrRTDQwA==",
+          "size": 50226753
         }
       }
     },
@@ -116,13 +116,13 @@
       "name": "Pillar Text",
       "bundle": "Pillar Text.app",
       "bundleId": "church.pillar.text",
-      "version": "0.1.0",
-      "released": "2026-12-04",
+      "version": "0.2.0",
+      "released": "2026-12-22",
       "builds": {
         "arm64": {
-          "url": "https://github.com/brodyespiritu/pillar-apps/releases/download/text-v0.1.0/Pillar-Text-0.1.0-arm64.zip",
-          "sha512": "rt8zTbplMgCnwejnQCaSCupIuLVNy33SimL5Fnfo3zZSVyCh7gSxZWkBxQPLhryJmSDmgnScj7cfYCN2keo3Cg==",
-          "size": 9214322
+          "url": "https://github.com/brodyespiritu/pillar-apps/releases/download/text-v0.2.0/Pillar-Text-0.2.0-arm64.zip",
+          "sha512": "OeDkn37gFxk6DqQReBPj93wkTu8yF7XiAewMxOO3O35f7jXCqrlGZlfMr9pDPhd84VHDpCNoQew0cXnhf4kOUA==",
+          "size": 9253307
         }
       }
     }
